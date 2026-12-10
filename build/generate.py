@@ -2,7 +2,7 @@
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 
-from data import PROJECTS, CAREER, FEEDBACK, FEEDBACK_AUTHORS, PROCESS_STEPS, PROFILE, CLIENTS, PROOF, CAPABILITIES, HOME_FEATURED
+from data import AI_WORK, PROJECTS, CAREER, FEEDBACK, FEEDBACK_AUTHORS, PROCESS_STEPS, PROFILE, CLIENTS, PROOF, CAPABILITIES, HOME_FEATURED
 from templates import page_shell, ARROW, PLUS
 
 OUT = os.path.join(os.path.dirname(__file__), "..")
@@ -89,6 +89,38 @@ def feature_cards(projects, root):
 # ----------------------------------------------------------------
 # HOME
 # ----------------------------------------------------------------
+def ai_section(root):
+    cards = []
+    for i, w in enumerate(AI_WORK, 1):
+        link = (f'<a class="ai-link" href="{root}{w["href"]}"><span>{w["cta"]}</span>{ARROW}</a>'
+                if w["href"] else "")
+        cards.append(f'''<article class="ai-card" data-reveal>
+  <span class="mono ai-kicker"><b>{i:02d}</b> {w["kicker"]}</span>
+  <h3>{w["title"]}</h3>
+  <p>{w["body"]}</p>
+  <dl class="ai-split">
+    <div><dt class="mono">AI did</dt><dd>{w["ai"]}</dd></div>
+    <div><dt class="mono">I did</dt><dd>{w["me"]}</dd></div>
+  </dl>
+  {link}
+</article>''')
+    return f'''
+  <section class="ai-sect">
+    <div class="container">
+      <div class="sect-head">
+        <div>
+          <span class="mono">AI in the loop</span>
+          <h2 class="t-sect">Designed with AI, <span class="outline">built</span> with AI</h2>
+        </div>
+        <p class="ai-lede" data-reveal>AI gets me to a first draft, a prototype or working code in a fraction of the time. Deciding what to build, what is right and what ships is still the job — so every case below says which part was which.</p>
+      </div>
+      <div class="ai-grid">
+{chr(10).join(cards)}
+      </div>
+    </div>
+  </section>
+'''
+
 def build_home():
     root = ""
     featured = PROJECTS[:HOME_FEATURED]
@@ -129,7 +161,7 @@ def build_home():
     <div class="container hero-inner">
       <div class="hero-top">
         <div class="hero-meta">
-          <span class="mono">Senior Product Designer · Design Systems</span>
+          <span class="mono">Senior Product Designer · Design Systems · AI</span>
           <span class="mono">Las Palmas ↔ Madrid · Since 2011</span>
         </div>
         <div class="hero-card" data-glass data-glass-bezel="14" data-glass-scale="26">
@@ -146,7 +178,7 @@ def build_home():
         <span class="hero-line"><span class="fit" data-max="230"><span class="accent">performs</span></span></span>
       </h1>
       <div class="hero-sub">
-        <p data-reveal>I'm Javi — Senior Product Designer specialized in design systems, connecting Product, Design and Engineering to ship scalable digital experiences. 10+ years across SaaS, e-commerce and TV apps.</p>
+        <p data-reveal>I'm Javi — Senior Product Designer specialized in design systems. I design with AI and build with it, from Figma to production code, connecting Product, Design and Engineering. 10+ years across SaaS, e-commerce and TV apps.</p>
         <a href="projects.html" class="btn" data-reveal><span>Explore the work</span>{ARROW}</a>
       </div>
     </div>
@@ -182,6 +214,7 @@ def build_home():
     </div>
   </section>
 
+{ai_section(root)}
   <section class="caps">
     <div class="container caps-grid">
       <div class="caps-copy">
@@ -227,7 +260,7 @@ def build_home():
     jsonld = person_jsonld()
     write("index.html", page_shell(
         "Javier de la Cruz — Senior Product Designer · Design Systems | javidesignlabs",
-        "Senior Product Designer specialized in Design Systems, based between Las Palmas & Madrid. 10+ years creating scalable digital experiences by connecting Product, Design and Engineering.",
+        "Senior Product Designer specialized in Design Systems who designs and builds with AI, from Figma to production code. Based between Las Palmas & Madrid, 10+ years connecting Product, Design and Engineering.",
         root, body, active="index.html", bg_word="JAVI", path="", jsonld=jsonld
     ))
 
@@ -294,6 +327,7 @@ def build_about():
       <div class="about-copy">
         <p data-reveal>I'm a <b>Senior Product Designer specialized in Design Systems</b>, helping organizations create scalable digital experiences by connecting <b>Product, Design and Engineering</b>.</p>
         <p data-reveal>With 10+ years across web, mobile and SaaS platforms, my work combines UX design, design system strategy, stakeholder collaboration and design operations — ensuring consistency across products while accelerating delivery for designers and developers alike.</p>
+        <p data-reveal>I use AI the way I use any good tool: to get to a first draft, a working prototype or real code much faster — and then I do the part that still needs a designer, which is deciding what is right. This site, FamilyHub and my own automations are built that way.</p>
         <p data-reveal>Based between <b>Las Palmas de Gran Canaria and Madrid</b>, currently at <b>BASF Digital Solutions</b>.</p>
         <div class="about-ctas" data-reveal>
           <a href="{PROFILE['cal']}" target="_blank" rel="noopener" class="btn"><span>Book a call</span>{ARROW}</a>
@@ -323,7 +357,7 @@ def build_about():
 '''
     write("about.html", page_shell(
         "About — Javier de la Cruz | javidesignlabs",
-        "Senior Product Designer specialized in Design Systems. 10+ years across SaaS, e-commerce and component libraries. Based between Las Palmas and Madrid.",
+        "Senior Product Designer specialized in Design Systems, designing and building with AI. 10+ years across SaaS, e-commerce and component libraries. Based between Las Palmas and Madrid.",
         root, body, active="about.html", bg_word="JAVI", path="about.html", jsonld=person_jsonld()
     ))
 
@@ -550,7 +584,7 @@ def person_jsonld():
             {"@type": "PostalAddress", "addressLocality": "Las Palmas de Gran Canaria", "addressCountry": "ES"},
             {"@type": "PostalAddress", "addressLocality": "Madrid", "addressCountry": "ES"},
         ],
-        "knowsAbout": ["Design Systems", "Component Libraries", "Design Tokens", "DesignOps", "Product Design", "UX/UI Design", "SaaS", "Figma", "User Research"],
+        "knowsAbout": ["Design Systems", "Component Libraries", "Design Tokens", "DesignOps", "Product Design", "UX/UI Design", "AI-assisted design", "Designing AI products", "Figma MCP", "Prototyping with AI", "SaaS", "Figma", "User Research"],
     }
     return '<script type="application/ld+json">' + _json.dumps(data, ensure_ascii=False) + "</script>"
 

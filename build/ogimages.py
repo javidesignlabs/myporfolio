@@ -56,7 +56,7 @@ def site_card():
     <div class="eyebrow" style="margin-bottom:26px">Javier de la Cruz</div>
     <h1 style="font-family:Syne;font-weight:800;font-size:84px;line-height:.94;
       letter-spacing:-2.4px;text-transform:uppercase">Senior Product<br>Designer</h1>
-    <div style="margin-top:30px;font-size:27px;color:#C8FF4D">Design Systems</div>
+    <div style="margin-top:30px;font-size:27px;color:#C8FF4D">Design Systems &middot; Built with AI</div>
   </div>
   <div class="rule" style="margin-bottom:24px"></div>
   <div style="display:flex;justify-content:space-between;font-size:21px;color:#85847A">

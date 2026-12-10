@@ -203,5 +203,16 @@ rehecho con filtros SVG en `assets/js/glass.js` (sin dependencias, sin copiar su
   con `base_url`. Si lo borras, el dominio deja de funcionar.
 - Con el dominio puesto, `javidesignlabs.github.io/myporfolio/` redirige solo al dominio.
 - `javidesignlabs` sigue siendo la marca (logotipo, tarjetas de compartir).
-- **El correo sigue en `hello@javidesignlabs.com`.** Ese dominio tiene que seguir renovándose
-  mientras el email de contacto viva ahí.
+- **El correo de contacto es `hello@javierdelacruz.com`**, una dirección de reenvío a tu correo
+  personal configurada en el registrador. No existe como buzón: si cambias de registrador,
+  vuelve a montar el reenvío. El antiguo `hello@javidesignlabs.com` ya no se usa.
+
+## v22 — énfasis en diseñar y construir con IA (12/2026)
+
+- **Sección "AI in the loop"** en la home, entre los casos y "What I do". Su contenido vive en
+  `AI_WORK` (`build/data.py`): cuatro ejemplos reales, cada uno con "AI did / I did". Regla:
+  solo cosas que haces de verdad y con su prueba; no se añade nada sin confirmarlo.
+- Posicionamiento: la línea de la portada, la descripción de la home y de About, About y el
+  JSON-LD (`knowsAbout`) mencionan que diseñas y construyes con IA. Nueva capacidad
+  "Designing & building with AI".
+- La tarjeta de compartir del sitio dice "Design Systems · Built with AI" (`ogimages.py`).

@@ -21,8 +21,10 @@ PROFILE = {
     "x": "https://x.com/bynneh",
     "cal": "https://cal.com/jdlct81",
     "resume": "https://www.dropbox.com/scl/fi/cnsw0qy0hy00ilttjgrl9/Resume_2025.pdf?rlkey=vtqt9nx7dcgjkg0xly9ipgd5j&st=5209p04e&dl=0",
-    "mailto": "hello@javidesignlabs.com",
-    "email_display": "hello@javidesignlabs.com",
+    # A forwarding address on the site's own domain (it forwards to Javi's personal
+    # inbox). Never publish the personal address itself here.
+    "mailto": "hello@javierdelacruz.com",
+    "email_display": "hello@javierdelacruz.com",
 }
 
 NAV = [
@@ -53,11 +55,49 @@ PROOF = [
 
 CAPABILITIES = [
     "Design systems & tokens",
+    "Designing & building with AI",
     "Component libraries & docs",
     "UX standards & guidelines",
     "Product & UX/UI design",
     "Design-to-dev workflows",
     "Cross-team adoption & DesignOps",
+]
+
+# "AI in the loop" on the home page. Each item is something Javi actually does,
+# with its evidence. Keep the split honest: what the AI produced, what he decided.
+AI_WORK = [
+    {
+        "kicker": "Building",
+        "title": "This site",
+        "body": "Designed by me, built with Claude as my pair: the content generator, the design system, the liquid glass and the checks that render every page at four widths and in both themes before anything ships.",
+        "ai": "Code, refactors and the automated checks",
+        "me": "Positioning, structure, every design call and what to cut",
+        "href": "system.html", "cta": "See its design system",
+    },
+    {
+        "kicker": "Design to code",
+        "title": "FamilyHub",
+        "body": "Figma Make for the first visual direction, Figma MCP to pull the design system straight into code, and AI-generated weekly menus inside the product itself.",
+        "ai": "First layouts, a palette to react to, token-to-code plumbing",
+        "me": "What the product is, its architecture and what stayed",
+        "href": "projects/familyhub.html", "cta": "Read the case",
+    },
+    {
+        "kicker": "AI as the material",
+        "title": "Gluecharm",
+        "body": "An AI tool that turns a product idea into technical specifications. AI was good at structure and bad at judgement, so the interface made editing its output as easy as generating it.",
+        "ai": "A consistent skeleton in seconds",
+        "me": "Making the output reviewable, editable and worth trusting",
+        "href": "projects/saas-process-modeling.html", "cta": "Read the case",
+    },
+    {
+        "kicker": "Automation",
+        "title": "My own AI stack",
+        "body": "A self-hosted AI on my own NAS, orchestrated with n8n, running workflows that take repetitive manual tasks off my plate from start to finish.",
+        "ai": "The repetitive steps, every day",
+        "me": "Which tasks deserve automating, and the workflows themselves",
+        "href": None, "cta": None,
+    },
 ]
 
 PROJECTS = [
