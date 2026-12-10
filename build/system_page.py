@@ -17,6 +17,8 @@ COLORS = [
     ("--lime-deep", "Accent for small marks"),
     ("--line", "Hairlines"),
     ("--line-hard", "Borders on controls"),
+    ("--glass-tint", "Glass surfaces"),
+    ("--glass-rim", "Glass rim light"),
 ]
 
 TYPE = [
@@ -29,7 +31,12 @@ TYPE = [
     ("Label", "Space Mono 400 · .72rem · tracked .14em · uppercase", "mono", "Selected work · 2013 — today"),
 ]
 
-EASES = [("--ease-out", "cubic-bezier(.16,1,.3,1)"), ("--ease-snap", "cubic-bezier(.6,0,.2,1)")]
+# (token, what the row shows, the curve the dot actually runs on)
+EASES = [
+    ("--ease-out", "cubic-bezier(.16,1,.3,1)", "var(--ease-out)"),
+    ("--ease-snap", "cubic-bezier(.6,0,.2,1)", "var(--ease-snap)"),
+    ("--ease-spring", "linear() · damped spring, 8% overshoot", "var(--ease-spring)"),
+]
 
 # Every rule below is something the code actually does — keep it that way.
 RULES = [
@@ -38,11 +45,13 @@ RULES = [
     ("Headlines never break a word",
      "Display type is sized per column so a long word fits from 375px up, instead of being hyphenated or clipped."),
     ("Motion is optional",
-     "Reveals, the cursor and the screen reel all stand down under prefers-reduced-motion."),
+     "Reveals, springs, the cursor lens and the screen reel all stand down under prefers-reduced-motion."),
+    ("Glass is an enhancement",
+     "Chromium bends the page through SVG displacement maps drawn to each surface. Safari and Firefox get a frosted blur, and prefers-reduced-transparency gets solid surfaces. Text on glass always has a tint behind it."),
     ("Nothing tracks before consent",
      "Fonts are self-hosted and analytics is injected only after an explicit accept."),
     ("No framework in the browser",
-     "Plain HTML, one stylesheet and two small scripts, generated from a single content file."),
+     "Plain HTML, one stylesheet and three small scripts, generated from a single content file. The glass is SVG filters, not WebGL or a component library."),
 ]
 
 
@@ -60,9 +69,9 @@ def system_body(arrow, work_rows):
 </div>''' for label, meta, cls, sample in TYPE)
 
     eases = "\n".join(f'''<div class="ease" tabindex="0">
-  <span class="mono">{name}</span><span class="mono dim">{val}</span>
-  <span class="ease-track"><i style="transition-timing-function:{val}"></i></span>
-</div>''' for name, val in EASES)
+  <span class="mono">{name}</span><span class="mono dim">{shown}</span>
+  <span class="ease-track"><i style="transition-timing-function:{css}"></i></span>
+</div>''' for name, shown, css in EASES)
 
     rules = "\n".join(f'<li data-reveal><b>{t}</b><span>{d}</span></li>' for t, d in RULES)
 
@@ -108,7 +117,7 @@ def system_body(arrow, work_rows):
   <section>
     <div class="container">
       <div class="sect-head"><div><span class="mono">03 · Tokens</span><h2 class="t-sect">Motion</h2></div>
-        <p class="sys-note">Two curves. Hover or focus a row to play it.</p></div>
+        <p class="sys-note">Three curves. Hover or focus a row to play it.</p></div>
       <div class="ease-list">
 {eases}
       </div>
@@ -131,6 +140,14 @@ def system_body(arrow, work_rows):
           </div></div></div>
         <div class="comp"><span class="mono">Impact cell</span>
           <div class="comp-stage"><div class="impact-cell" style="border:1px solid var(--line)"><b>{sample["impact"][0][0]}</b><p>{sample["impact"][0][1]}</p></div></div></div>
+        <div class="comp comp--wide"><span class="mono">Glass surface · drag it</span>
+          <div class="comp-stage comp-stage--col">
+            <div class="glass-stage">
+              <div class="glass-stage-bg" aria-hidden="true"><span>Complex in</span><span>clear out</span><span>tokens first</span></div>
+              <button type="button" class="glass-pill" data-glass data-glass-bezel="28" data-glass-scale="48" data-glass-frost="0.5" data-glass-split aria-label="Glass surface: drag it, or move it with the arrow keys"><span>Glass</span></button>
+            </div>
+            <p class="glass-stage-note">In Chromium the rim bends whatever sits behind it. Safari and Firefox show the frosted fallback.</p>
+          </div></div>
         <div class="comp"><span class="mono">Label, accent and outline</span>
           <div class="comp-stage comp-stage--col"><span class="mono">Measured, not claimed</span>
           <span class="sys-h3">Complex in, <span class="accent">clear</span> <span class="outline">out</span></span></div></div>

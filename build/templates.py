@@ -3,6 +3,16 @@
 
 from data import NAV, PROFILE
 
+
+def asset_v(rel):
+    """Short content hash for cache-busting. GitHub Pages caches CSS/JS for
+    10 minutes; without this, a visitor right after a deploy gets new HTML with
+    old styles and scripts."""
+    import hashlib, os
+    p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", rel)
+    with open(p, "rb") as f:
+        return hashlib.sha1(f.read()).hexdigest()[:8]
+
 ARROW = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12 12 2M12 2H4M12 2v8"/></svg>'
 PLUS = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg>'
 
@@ -17,13 +27,13 @@ def header(root="", active=""):
         for i, (label, href) in enumerate(NAV)
     )
     return f'''  <header class="site-header">
-    <div class="container">
+    <div class="container" data-glass data-glass-bezel="16" data-glass-scale="30">
       <a href="{root}index.html" class="brand"><i></i>javidesignlabs</a>
       <nav class="main-nav" aria-label="Primary">
 {nav_links}
       </nav>
       <div class="header-actions">
-        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch between dark and light theme"><i></i></button>
+        <button type="button" class="theme-toggle" data-theme-toggle data-glass data-glass-bezel="12" data-glass-scale="22" data-glass-split aria-label="Switch between dark and light theme"><i></i></button>
         <a href="{PROFILE['cal']}" target="_blank" rel="noopener" class="btn"><span>Book a call</span>{ARROW}</a>
       </div>
       <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
@@ -35,7 +45,7 @@ def header(root="", active=""):
       <a href="{PROFILE['cal']}" target="_blank" rel="noopener"><span>Book a call</span><span class="mono">↗</span></a>
       <a href="mailto:{PROFILE['mailto']}"><span>Say hello</span><span class="mono">→</span></a>
   </nav>
-  <a class="fab-call" href="{PROFILE['cal']}" target="_blank" rel="noopener">Book a call {ARROW}</a>'''
+  <a class="fab-call" data-glass data-glass-bezel="14" data-glass-scale="26" href="{PROFILE['cal']}" target="_blank" rel="noopener">Book a call {ARROW}</a>'''
 
 
 def footer(root="", bg_word="JAVI"):
@@ -48,7 +58,7 @@ def footer(root="", bg_word="JAVI"):
     </div>
     <div class="container footer-meta">
       <div class="footer-person">
-        <img src="{root}{PROFILE['avatar_footer']}" alt="Javier de la Cruz" width="132" height="162" loading="lazy">
+        <img src="{PROFILE['avatar_footer']}" alt="Javier de la Cruz">
         <div>
           <b>Javier de la C.</b>
           <small>Senior Product Designer</small>
@@ -72,7 +82,7 @@ def footer(root="", bg_word="JAVI"):
 def consent_banner(root=""):
     if not PROFILE.get("clarity_id"):
         return ""
-    return f'''  <div class="consent" id="consent" role="dialog" aria-label="Cookie consent" hidden>
+    return f'''  <div class="consent" id="consent" data-glass data-glass-bezel="20" data-glass-scale="30" role="dialog" aria-label="Cookie consent" hidden>
     <p>I use <b>Microsoft Clarity</b> (heatmaps &amp; session recordings) to understand how this site is used. It sets cookies only if you accept. <a href="{root}privacy.html">Privacy</a></p>
     <div class="consent-actions">
       <button class="btn" data-consent="granted"><span>Accept</span></button>
@@ -102,7 +112,7 @@ def page_shell(title, description, root, body, active="", bg_word="JAVI", path="
 {clarity_meta}
 <meta name="robots" content="index, follow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.clarity.ms https://scripts.clarity.ms; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.clarity.ms; connect-src 'self' https://*.clarity.ms; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.clarity.ms https://scripts.clarity.ms; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://framerusercontent.com https://*.clarity.ms; connect-src 'self' https://*.clarity.ms; base-uri 'self'; form-action 'none'; object-src 'none'">
 <link rel="icon" href="{root}assets/img/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
@@ -117,8 +127,8 @@ def page_shell(title, description, root, body, active="", bg_word="JAVI", path="
 <meta name="twitter:image" content="{og_url}">
 <link rel="preload" href="{root}assets/fonts/syne-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{root}assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{root}assets/css/style.css">
-<script src="{root}assets/js/theme.js"></script>
+<link rel="stylesheet" href="{root}assets/css/style.css?v={asset_v('css/style.css')}">
+<script src="{root}assets/js/theme.js?v={asset_v('js/theme.js')}"></script>
 {jsonld}
 </head>
 <body id="top">
@@ -128,6 +138,7 @@ def page_shell(title, description, root, body, active="", bg_word="JAVI", path="
 </main>
 {footer(root, bg_word)}
 {consent_banner(root)}
-<script src="{root}assets/js/main.js"></script>
+<script src="{root}assets/js/main.js?v={asset_v('js/main.js')}"></script>
+<script src="{root}assets/js/glass.js?v={asset_v('js/glass.js')}"></script>
 </body>
 </html>'''

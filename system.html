@@ -9,7 +9,7 @@
 <meta name="clarity-id" content="xja19yd80b">
 <meta name="robots" content="index, follow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.clarity.ms https://scripts.clarity.ms; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.clarity.ms; connect-src 'self' https://*.clarity.ms; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.clarity.ms https://scripts.clarity.ms; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://framerusercontent.com https://*.clarity.ms; connect-src 'self' https://*.clarity.ms; base-uri 'self'; form-action 'none'; object-src 'none'">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="The design system behind this site — javidesignlabs">
 <meta property="og:description" content="Colour, type and motion tokens, live components and the rules they enforce: the design system this portfolio is built on, in a dark and a light theme.">
@@ -24,13 +24,13 @@
 <meta name="twitter:image" content="https://javidesignlabs.github.io/myporfolio/assets/img/og/site.png">
 <link rel="preload" href="assets/fonts/syne-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css">
-<script src="assets/js/theme.js"></script>
+<link rel="stylesheet" href="assets/css/style.css?v=2024ee28">
+<script src="assets/js/theme.js?v=e9cb7e93"></script>
 
 </head>
 <body id="top">
   <header class="site-header">
-    <div class="container">
+    <div class="container" data-glass data-glass-bezel="16" data-glass-scale="30">
       <a href="index.html" class="brand"><i></i>javidesignlabs</a>
       <nav class="main-nav" aria-label="Primary">
         <a href="projects.html">Projects</a>
@@ -38,7 +38,7 @@
         <a href="about.html">About & Contact</a>
       </nav>
       <div class="header-actions">
-        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch between dark and light theme"><i></i></button>
+        <button type="button" class="theme-toggle" data-theme-toggle data-glass data-glass-bezel="12" data-glass-scale="22" data-glass-split aria-label="Switch between dark and light theme"><i></i></button>
         <a href="https://cal.com/jdlct81" target="_blank" rel="noopener" class="btn"><span>Book a call</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12 12 2M12 2H4M12 2v8"/></svg></a>
       </div>
       <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
@@ -50,9 +50,9 @@
       <a href="system.html"><span>System</span><span class="mono">02</span></a>
       <a href="about.html"><span>About & Contact</span><span class="mono">03</span></a>
       <a href="https://cal.com/jdlct81" target="_blank" rel="noopener"><span>Book a call</span><span class="mono">↗</span></a>
-      <a href="mailto:javierdelacruztellez@gmail.com"><span>Say hello</span><span class="mono">→</span></a>
+      <a href="mailto:hello@javidesignlabs.com"><span>Say hello</span><span class="mono">→</span></a>
   </nav>
-  <a class="fab-call" href="https://cal.com/jdlct81" target="_blank" rel="noopener">Book a call <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12 12 2M12 2H4M12 2v8"/></svg></a>
+  <a class="fab-call" data-glass data-glass-bezel="14" data-glass-scale="26" href="https://cal.com/jdlct81" target="_blank" rel="noopener">Book a call <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12 12 2M12 2H4M12 2v8"/></svg></a>
 <main>
 
   <section class="page-hero" style="padding-bottom:0;">
@@ -135,6 +135,18 @@
   <span class="token-val mono" data-token-val></span>
   <span class="token-use">Borders on controls</span>
 </div>
+<div class="token" data-token="--glass-tint">
+  <span class="token-chip" style="background:var(--glass-tint)"></span>
+  <span class="token-name mono">--glass-tint</span>
+  <span class="token-val mono" data-token-val></span>
+  <span class="token-use">Glass surfaces</span>
+</div>
+<div class="token" data-token="--glass-rim">
+  <span class="token-chip" style="background:var(--glass-rim)"></span>
+  <span class="token-name mono">--glass-rim</span>
+  <span class="token-val mono" data-token-val></span>
+  <span class="token-use">Glass rim light</span>
+</div>
       </div>
     </div>
   </section>
@@ -171,15 +183,19 @@
   <section>
     <div class="container">
       <div class="sect-head"><div><span class="mono">03 · Tokens</span><h2 class="t-sect">Motion</h2></div>
-        <p class="sys-note">Two curves. Hover or focus a row to play it.</p></div>
+        <p class="sys-note">Three curves. Hover or focus a row to play it.</p></div>
       <div class="ease-list">
 <div class="ease" tabindex="0">
   <span class="mono">--ease-out</span><span class="mono dim">cubic-bezier(.16,1,.3,1)</span>
-  <span class="ease-track"><i style="transition-timing-function:cubic-bezier(.16,1,.3,1)"></i></span>
+  <span class="ease-track"><i style="transition-timing-function:var(--ease-out)"></i></span>
 </div>
 <div class="ease" tabindex="0">
   <span class="mono">--ease-snap</span><span class="mono dim">cubic-bezier(.6,0,.2,1)</span>
-  <span class="ease-track"><i style="transition-timing-function:cubic-bezier(.6,0,.2,1)"></i></span>
+  <span class="ease-track"><i style="transition-timing-function:var(--ease-snap)"></i></span>
+</div>
+<div class="ease" tabindex="0">
+  <span class="mono">--ease-spring</span><span class="mono dim">linear() · damped spring, 8% overshoot</span>
+  <span class="ease-track"><i style="transition-timing-function:var(--ease-spring)"></i></span>
 </div>
       </div>
     </div>
@@ -210,6 +226,14 @@
           </div></div></div>
         <div class="comp"><span class="mono">Impact cell</span>
           <div class="comp-stage"><div class="impact-cell" style="border:1px solid var(--line)"><b>One library across the whole portal</b><p>A single token-based system now backs the catalogue, ordering, financial, service and account areas, replacing the parallel legacy systems.</p></div></div></div>
+        <div class="comp comp--wide"><span class="mono">Glass surface · drag it</span>
+          <div class="comp-stage comp-stage--col">
+            <div class="glass-stage">
+              <div class="glass-stage-bg" aria-hidden="true"><span>Complex in</span><span>clear out</span><span>tokens first</span></div>
+              <button type="button" class="glass-pill" data-glass data-glass-bezel="28" data-glass-scale="48" data-glass-frost="0.5" data-glass-split aria-label="Glass surface: drag it, or move it with the arrow keys"><span>Glass</span></button>
+            </div>
+            <p class="glass-stage-note">In Chromium the rim bends whatever sits behind it. Safari and Firefox show the frosted fallback.</p>
+          </div></div>
         <div class="comp"><span class="mono">Label, accent and outline</span>
           <div class="comp-stage comp-stage--col"><span class="mono">Measured, not claimed</span>
           <span class="sys-h3">Complex in, <span class="accent">clear</span> <span class="outline">out</span></span></div></div>
@@ -223,9 +247,10 @@
       <ul class="rule-list">
 <li data-reveal><b>Tokens first</b><span>Every text, surface and border colour on the site resolves to a custom property. The light theme is those values swapped; no component has a light-mode rule of its own.</span></li>
 <li data-reveal><b>Headlines never break a word</b><span>Display type is sized per column so a long word fits from 375px up, instead of being hyphenated or clipped.</span></li>
-<li data-reveal><b>Motion is optional</b><span>Reveals, the cursor and the screen reel all stand down under prefers-reduced-motion.</span></li>
+<li data-reveal><b>Motion is optional</b><span>Reveals, springs, the cursor lens and the screen reel all stand down under prefers-reduced-motion.</span></li>
+<li data-reveal><b>Glass is an enhancement</b><span>Chromium bends the page through SVG displacement maps drawn to each surface. Safari and Firefox get a frosted blur, and prefers-reduced-transparency gets solid surfaces. Text on glass always has a tint behind it.</span></li>
 <li data-reveal><b>Nothing tracks before consent</b><span>Fonts are self-hosted and analytics is injected only after an explicit accept.</span></li>
-<li data-reveal><b>No framework in the browser</b><span>Plain HTML, one stylesheet and two small scripts, generated from a single content file.</span></li>
+<li data-reveal><b>No framework in the browser</b><span>Plain HTML, one stylesheet and three small scripts, generated from a single content file. The glass is SVG filters, not WebGL or a component library.</span></li>
       </ul>
     </div>
   </section>
@@ -235,12 +260,12 @@
     <span class="big-bg-word" aria-hidden="true">SYSTEM</span>
     <div class="container footer-cta fit-bound">
       <span class="mono">Available for new projects — Las Palmas ↔ Madrid</span>
-      <h2 class="t-hero"><a href="mailto:javierdelacruztellez@gmail.com"><span class="fit" data-max="200">Let's work</span><br><span class="fit outline" data-max="200">together</span></a></h2>
-      <a class="footer-email" href="mailto:javierdelacruztellez@gmail.com">javierdelacruztellez@gmail.com</a>
+      <h2 class="t-hero"><a href="mailto:hello@javidesignlabs.com"><span class="fit" data-max="200">Let's work</span><br><span class="fit outline" data-max="200">together</span></a></h2>
+      <a class="footer-email" href="mailto:hello@javidesignlabs.com">hello@javidesignlabs.com</a>
     </div>
     <div class="container footer-meta">
       <div class="footer-person">
-        <img src="assets/img/profile/footer.webp" alt="Javier de la Cruz" width="132" height="162" loading="lazy">
+        <img src="https://framerusercontent.com/images/P6TXEOXYaHG6z5IeGjc5TZIwFXM.jpg" alt="Javier de la Cruz">
         <div>
           <b>Javier de la C.</b>
           <small>Senior Product Designer</small>
@@ -259,13 +284,14 @@
       <a class="mono" href="privacy.html" style="color:var(--smoke);">Privacy</a>
     </div>
   </footer>
-  <div class="consent" id="consent" role="dialog" aria-label="Cookie consent" hidden>
+  <div class="consent" id="consent" data-glass data-glass-bezel="20" data-glass-scale="30" role="dialog" aria-label="Cookie consent" hidden>
     <p>I use <b>Microsoft Clarity</b> (heatmaps &amp; session recordings) to understand how this site is used. It sets cookies only if you accept. <a href="privacy.html">Privacy</a></p>
     <div class="consent-actions">
       <button class="btn" data-consent="granted"><span>Accept</span></button>
       <button class="btn btn--ghost" data-consent="denied"><span>Decline</span></button>
     </div>
   </div>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/main.js?v=7e44756e"></script>
+<script src="assets/js/glass.js?v=0451499e"></script>
 </body>
 </html>

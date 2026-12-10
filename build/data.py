@@ -11,17 +11,17 @@ PROFILE = {
     # Microsoft Clarity: paste your project ID from clarity.microsoft.com (Settings → Overview).
     # Leave empty ("") to disable analytics entirely (no banner will be shown).
     "clarity_id": "xja19yd80b",
-    "avatar_hero": "assets/img/profile/hero.webp",
-    "avatar_about": "assets/img/profile/about.webp",
-    "avatar_footer": "assets/img/profile/footer.webp",
+    "avatar_hero": "https://framerusercontent.com/images/Bv3kCGt7CVS9r8dtdbxDJa5hHY.jpeg",
+    "avatar_about": "https://framerusercontent.com/images/UdHGJxJMIvCQPbsnF3793NhTyzw.jpg",
+    "avatar_footer": "https://framerusercontent.com/images/P6TXEOXYaHG6z5IeGjc5TZIwFXM.jpg",
     "hero_graphic": "https://framerusercontent.com/images/EMwh8pAhkhVzPNPRsoohSuFfQ.jpeg",
     "linkedin": "https://www.linkedin.com/in/jdelacruztel/?locale=en_US",
     "linkedin_recs": "https://www.linkedin.com/in/jdelacruztel/details/recommendations/",
     "x": "https://x.com/bynneh",
     "cal": "https://cal.com/jdlct81",
     "resume": "https://www.dropbox.com/scl/fi/cnsw0qy0hy00ilttjgrl9/Resume_2025.pdf?rlkey=vtqt9nx7dcgjkg0xly9ipgd5j&st=5209p04e&dl=0",
-    "mailto": "javierdelacruztellez@gmail.com",
-    "email_display": "javierdelacruztellez@gmail.com",
+    "mailto": "hello@javidesignlabs.com",
+    "email_display": "hello@javidesignlabs.com",
 }
 
 NAV = [
@@ -195,7 +195,7 @@ PROJECTS = [
     {
         "slug": "saas-supply-chain",
         "outcome": "40% more operational efficiency",
-        "cover_img": "assets/img/saas-supply-chain/cover.webp",
+        "cover_img": "https://framerusercontent.com/images/BpCaafId9OJ1JASCegLAJX3k.jpg",
         "tag": "SaaS",
         "title": "SaaS Supply Chain Service",
         "subtitle": "Optimizing Repair Center Management: A User-Centered Approach to Streamline Operations and Enhance Customer Experience",
@@ -310,7 +310,7 @@ PROJECTS = [
     {
         "slug": "bolttech-design-system",
         "outcome": "Components and tokens for the first shared library",
-        "cover_img": "assets/img/bolttech-design-system/cover.webp",
+        "cover_img": "https://framerusercontent.com/images/frKhVknw8YUYEnhirTjNLuXz3e4.png",
         "tag": "Design system",
         "title": "Contributing to Bolttech's Design System: Components and Tokens",
         "subtitle": "Building the pieces of a shared library for an insurtech scaling across markets",
@@ -372,7 +372,7 @@ PROJECTS = [
     {
         "slug": "partner-portals",
         "outcome": "15% faster access times",
-        "cover_img": "assets/img/partner-portals/cover.webp",
+        "cover_img": "https://framerusercontent.com/images/wvmDSEbjdRvEPLWhtyWIUhJrjnM.jpg",
         "tag": "Desktop and Mobile",
         "title": "Enhancing Partner Portals: A User-Centered Redesign for Bolttech",
         "subtitle": "Optimizing B2B and B2C Interfaces to Improve User Experience and Operational Efficiency",
@@ -428,7 +428,7 @@ PROJECTS = [
     {
         "slug": "saas-process-modeling",
         "outcome": "Technical specs written by non-technical users",
-        "cover_img": "assets/img/saas-process-modeling/cover.webp",
+        "cover_img": "https://framerusercontent.com/images/LdMym2jStT80OZnoQwnKx2fViQ.png",
         "tag": "SaaS",
         "title": "SaaS Process Modeling: Transforming ideas into technical specifications",
         "subtitle": "Leveraging AI to bridge the gap between concept and implementation",
@@ -481,7 +481,7 @@ PROJECTS = [
     {
         "slug": "payment-renewal",
         "outcome": "17% more renewal retention",
-        "cover_img": "assets/img/payment-renewal/cover.webp",
+        "cover_img": "https://framerusercontent.com/images/cD4x3P1lTyys2SAT5dwR7XDFHc.jpg",
         "tag": "UX UI",
         "title": "Redesigning Payment and Renewal Experiences",
         "subtitle": "Optimizing User Journeys for Better Conversion Rates and Customer Satisfaction",
@@ -537,7 +537,7 @@ PROJECTS = [
     },
     {
         "slug": "landing-pages-dorna",
-        "cover_img": "assets/img/landing-pages-dorna/cover.webp",
+        "cover_img": "https://framerusercontent.com/images/fZ1pkS8agnYCFJxMfCpxOBApYHM.jpg",
         "tag": "Ecommerce",
         "title": "Designing High-Conversion Landing Pages for Dorna Sports",
         "subtitle": "Enhancing User Engagement and Subscription Rates for MotoGP and WorldSBK",
@@ -585,7 +585,7 @@ PROJECTS = [
     {
         "slug": "roku-tv-app",
         "outcome": "VideoPass brought to living-room TV",
-        "cover_img": "assets/img/roku-tv-app/cover.webp",
+        "cover_img": "https://framerusercontent.com/images/ZRTgPOqsEFBPpnqCdGGu0cRdo.jpg",
         "tag": "TV App",
         "title": "Designing the Dorna Sports TV App for Roku",
         "subtitle": "Enhancing the Viewing Experience for MotoGP Fans",
@@ -637,7 +637,7 @@ PROJECTS = [
     },
     {
         "slug": "email-marketing-dorna",
-        "cover_img": "assets/img/email-marketing-dorna/cover.webp",
+        "cover_img": "https://framerusercontent.com/images/d4nXOdOgdBcjb1Dp11Nynt8zWwU.png",
         "tag": "Marketing and Social",
         "title": "Optimizing Email Marketing Campaigns for Dorna Sports",
         "subtitle": "User Engagement and Conversion Rates through Strategic Design",
@@ -685,7 +685,7 @@ PROJECTS = [
     {
         "slug": "desigual-product-card",
         "outcome": "23% conversion lift, A/B tested",
-        "cover_img": "assets/img/desigual-product-card/cover.webp",
+        "cover_img": "https://framerusercontent.com/images/vzJyFGpXcQ9lR7XsRFRhBVqv4Zc.jpg",
         "tag": "Ecommerce",
         "title": "Redesigning Desigual's Product Card on the PDP",
         "subtitle": "Optimizing Product Presentation to Boost Conversion Rates",
@@ -739,7 +739,7 @@ PROJECTS = [
     },
     {
         "slug": "desigual-store-locator",
-        "cover_img": "assets/img/desigual-store-locator/cover.webp",
+        "cover_img": "https://framerusercontent.com/images/YaBCZWUNg2hxXOIdxZWP6XhA2g.jpg",
         "tag": "Ecommerce",
         "title": "Designing Desigual's Store Locator to Improve Accessibility",
         "subtitle": "How to integrate a new store locator into the mobile App.",
@@ -806,35 +806,14 @@ CAREER = [
 # Who wrote each recommendation, in the same order as FEEDBACK. They are public
 # on LinkedIn, but a name only goes here once Javi has confirmed it — never guess.
 # Fill a slot with {"name": "...", "role": "..."}; None shows "LinkedIn recommendation".
-# Roles describe the relationship as LinkedIn states it, not the person's current headline.
-FEEDBACK_AUTHORS = [
-    {"name": "Diogo Melo", "role": "Managed Javier directly at Bolttech"},
-    {"name": "Anna Witteveen", "role": "Product Manager · Managed Javier directly at i-surance (later Bolttech)"},
-    {"name": "Ana Martín Domínguez", "role": "UX-UI Designer · Same team at Inari · Translated from Spanish"},
-    {"name": "Sergio de Candelario Delgado", "role": "Senior Backend Engineer · Same team at Bolttech"},
-]
+FEEDBACK_AUTHORS = [None, None, None]
 
 FEEDBACK = [
-    # Other people's words, taken from the LinkedIn recommendations Javi pasted in 11/2026.
-    # Do not paraphrase or "improve" them. Two honest exceptions, both labelled on the page:
-    #  - Diogo's is an excerpt of whole sentences; "[…]" marks what was left out.
-    #  - Ana wrote hers in Spanish; this is a close translation, and her role line says so.
-    # The home shows these four (two managers, a design-system peer, an engineer) in a 2x2
-    # grid. To swap one in from FEEDBACK_RESERVE, replace the text and its author together.
-    "I had the privilege of working with Javier during the merger between i-surance and bolttech, and I can confidently say he is a fantastic colleague. […] After joining the bolttech design team, Javier seamlessly became part of the daily activities within the EU squad. He adapted quickly, contributing with insight, creativity, and a strong work ethic. He consistently met his goals, always demonstrating his passion for design and delivering value to the team.",
-    "Javier is a designer who isn’t afraid to take on big challenges. He’s reliable, capable, creative and always keen to generate a consistent and delightful user experience. He’s happy to take ownership, collaborating with product management and engineering to plan and deliver user experiences that deliver value, helping drive business objectives and establishing and improving user metrics. He’s a great team player and fun to work with!",
-    "Javier and I worked at Inari for 9 months and, although we weren't on the same project, we shared common topics around our design system. Throughout that time we always collaborated smoothly and very pleasantly. Javier has very good ideas, is a highly experienced designer and knows Figma in depth. I would also like to highlight his friendliness, adaptability and positive attitude. It's a pleasure to have someone like that on the team.",
-    "I've had the pleasure of collaborating with Javi, an exceptional colleague with remarkable skills. He's skilled in Figma and creating mockups, and his ability to coordinate with the front-end team is unparalleled. He's dedicated and team-oriented, and his work ethic has propelled us to incredible heights. Javi is an invaluable asset to any team.",
-]
-
-# Recommendations kept verbatim but not shown on the site. Not rendered anywhere.
-FEEDBACK_RESERVE = [
-    {"name": "Marta Jurado", "relation": "Senior to Javier, not his direct manager (04/2024)",
-     "text": "Based on my interaction with Javier, I can confidently recommend him for any role requiring collaboration and teamwork. He's really easy to work with and highly collaborative, fitting into team dynamics while also capable of working independently when needed.\n\nOne of Javier's qualities is his proactive approach to problem-solving. He's always striving to improve processes and suggests innovative solutions to challenges. Additionally, his ability to quickly grasp business rules and operate autonomously is remarkable, showing that he doesn't require constant supervision."},
-    {"name": "Xesca Alabart", "relation": "Managed Javier directly (04/2019)",
-     "text": "Javier loves to design. If you give him time he for sure will surprise you with neat design for your web or advertisement. Was a pleasure to work with him."},
-    {"name": "Maria Rovira Cisa", "relation": "Same team (04/2015) — original in Spanish",
-     "text": "Javi es un gran team player. Trabajar con él es siempre sinónimo de buen ambiente y entendimiento. Es un diseñador altamente imaginativo y gran retocador de imágenes, rápido en el aporte de ideas, siempre está al tanto de las últimas tecnologías del sector, y nunca se cansa de aprender y reciclarse. Tenerle en el equipo es gratificante."},
+    # Quoted verbatim from the original recommendations — do not paraphrase,
+    # shorten, or "improve" these. They are other people's words.
+    "Javier and I worked together at Inari for 9 months, collaborating on shared design system issues. He's an experienced designer with great ideas and deep Figma expertise. His friendliness, adaptability, and positive attitude make him a pleasure to work with.",
+    "Javier is a reliable, creative designer who delivers user-centered experiences that drive business goals. A proactive team player, he collaborates seamlessly with teams and takes on challenges with enthusiasm.",
+    "Javi is an exceptional teammate with remarkable Figma skills and expertise in creating mockups. His coordination with front-end teams is outstanding, and his dedication and teamwork make him an invaluable asset to any team.",
 ]
 
 PROCESS_STEPS = [

@@ -41,9 +41,9 @@ cd build && python3 generate.py
 
 ## Imágenes
 
-Todas autoalojadas en `assets/img/` (portadas en `assets/img/<slug>/cover.webp`,
-tus fotos en `assets/img/profile/`). El sitio ya no pide nada a Framer y la CSP
-no lo permite. El CV sigue enlazado desde tu Dropbox.
+Enlazadas en vivo desde tu CDN de Framer (framerusercontent.com) y el CV desde
+tu Dropbox. Si algún día cierras Framer, descarga esas imágenes a `assets/img/`
+y actualiza los `cover_img` en `build/data.py` + los avatares en `PROFILE`.
 
 ## Deploy
 
@@ -139,15 +139,10 @@ Reglas para no repetir el error:
 - Después de desplegar, pasa la URL por el validador de LinkedIn/X; los dos cachean el
   preview una temporada.
 
-**Resuelto (11/2026):** las portadas de los casos antiguos y tus avatares también están ya
-en `assets/img/`, convertidos a WebP. Los avatares van redimensionados a su tamaño de uso
-(el del hero pesaba 440 KB para una miniatura de 52px; ahora 7 KB). Si cambias una foto,
-vuelve a exportarla pequeña. Queda un único enlace a Framer en `data.py`: `hero_graphic`,
-que no usa ninguna página.
-
-**Reduced motion y titulares ajustados:** la regla global de `prefers-reduced-motion` da
-transición a todas las propiedades, así que `.fit` lleva `transition:none` dentro de ese
-bloque. Sin eso `fitAll()` mide el tamaño anterior y los titulares salen descuadrados.
+**Pendiente, del mismo problema:** las portadas de los casos antiguos y tus avatares siguen
+servidos desde `framerusercontent.com`. Funcionan, pero el día que cierres Framer desaparecen.
+Hay que descargarlas a `assets/img/` y actualizar los `cover_img` de `data.py` y los avatares
+de `PROFILE`.
 
 ## v19 — home con imagen, resumen de caso, reel, página del sistema y tema claro (11/2026)
 
@@ -170,8 +165,32 @@ bloque. Sin eso `fitAll()` mide el tamaño anterior y los titulares salen descua
 - **Testimonios**: son recomendaciones de LinkedIn. La sección enlaza a ellas y cada cita
   dice "LinkedIn recommendation". Para poner nombre y cargo, rellena `FEEDBACK_AUTHORS` en
   `data.py` — solo con nombres confirmados.
-  *Actualizado 11/2026:* la home muestra cuatro, con nombre y relación, en rejilla 2×2. Son
-  texto literal de LinkedIn salvo dos casos marcados en la propia página: la de Diogo es un
-  extracto (el "[…]") y la de Ana Martín está traducida del español. Las otras tres
-  recomendaciones están guardadas en `FEEDBACK_RESERVE`, sin publicar.
 - **Botón flotante móvil**: la flecha no tenía tamaño y partía el texto en tres líneas.
+
+## v20 — liquid glass y movimiento con muelles (12/2026)
+
+Inspirado en Liquid Glass UI (liquidglass.onemorethink.dev, MIT). Esa librería son
+componentes de React dibujados en WebGL2; aquí no hay framework, así que el efecto está
+rehecho con filtros SVG en `assets/js/glass.js` (sin dependencias, sin copiar su código).
+
+- **Cualquier elemento con `data-glass` es cristal.** Hoy: la barra de la cabecera al hacer
+  scroll (se convierte en una píldora flotante), el botón de tema, la tarjeta del hero, el
+  botón flotante de móvil, el banner de cookies y la píldora arrastrable de `system.html`.
+  Ajustes por elemento: `data-glass-bezel` (ancho del borde que refracta, px),
+  `data-glass-scale` (cuánto dobla), `data-glass-frost` (desenfoque), `data-glass-split`
+  (separación de color).
+- **Chromium** (Chrome, Edge, Arc, Brave): refracción real. Cada superficie lleva su mapa de
+  desplazamiento, dibujado a su tamaño y radio, aplicado con `backdrop-filter: url(#…)`.
+  Mientras una superficie cambia de tamaño vuelve al esmerilado y el mapa se rehace al parar.
+- **Safari y Firefox** no soportan `url()` en `backdrop-filter`: se quedan con el esmerilado
+  de `style.css`. Nada depende de la refracción.
+- **`prefers-reduced-transparency`**: superficies sólidas. **`prefers-reduced-motion`**: sin
+  muelles, sin brillo que sigue al puntero y sin lupa.
+- **La lupa**: con ratón, el cursor se convierte en una lente que amplía sobre las imágenes
+  de trabajo (portadas, capturas, reel). Solo en Chromium.
+- **`--ease-spring`** es un muelle amortiguado en `linear()`. Navegadores sin `linear()` caen a
+  `ease`.
+- **El texto sobre cristal siempre lleva tinte detrás** (`--glass-tint`, `--glass-strong`). Si
+  añades cristal donde hay texto, usa el tinte fuerte.
+- **Cache-busting**: los enlaces a CSS y JS llevan `?v=<hash>` (`asset_v()` en `templates.py`),
+  así que tras un deploy nadie ve HTML nuevo con estilos viejos.

@@ -258,4 +258,38 @@
     } else start();
     sync();
   });
+  /* ---- system page: drag the glass pill over the stage ---- */
+  document.querySelectorAll('.glass-stage').forEach(stage => {
+    const pill = stage.querySelector('.glass-pill');
+    if (!pill) return;
+    let px = .5, py = .5, drag = null;
+    const place = () => { pill.style.left = (px * 100) + '%'; pill.style.top = (py * 100) + '%'; };
+    const clamp = () => {
+      const sw = stage.clientWidth, sh = stage.clientHeight;
+      const mx = pill.offsetWidth / 2 / sw, my = pill.offsetHeight / 2 / sh;
+      px = Math.min(1 - mx, Math.max(mx, px)); py = Math.min(1 - my, Math.max(my, py));
+    };
+    pill.addEventListener('pointerdown', e => {
+      drag = { x: e.clientX, y: e.clientY, px, py };
+      pill.setPointerCapture(e.pointerId);
+      pill.classList.add('dragging');
+    });
+    pill.addEventListener('pointermove', e => {
+      if (!drag) return;
+      px = drag.px + (e.clientX - drag.x) / stage.clientWidth;
+      py = drag.py + (e.clientY - drag.y) / stage.clientHeight;
+      clamp(); place();
+    });
+    const end = () => { drag = null; pill.classList.remove('dragging'); };
+    pill.addEventListener('pointerup', end);
+    pill.addEventListener('pointercancel', end);
+    pill.addEventListener('keydown', e => {
+      const step = e.shiftKey ? .12 : .04;
+      const d = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
+      if (!d) return;
+      e.preventDefault();
+      px += d[0]; py += d[1]; clamp(); place();
+    });
+    window.addEventListener('resize', () => { clamp(); place(); });
+  });
 })();
