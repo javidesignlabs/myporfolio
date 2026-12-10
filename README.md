@@ -194,3 +194,14 @@ rehecho con filtros SVG en `assets/js/glass.js` (sin dependencias, sin copiar su
   añades cristal donde hay texto, usa el tinte fuerte.
 - **Cache-busting**: los enlaces a CSS y JS llevan `?v=<hash>` (`asset_v()` en `templates.py`),
   así que tras un deploy nadie ve HTML nuevo con estilos viejos.
+
+## v21 — dominio propio: javierdelacruz.com (12/2026)
+
+- La dirección pública es `https://javierdelacruz.com`. Sale de `PROFILE["base_url"]` en
+  `build/data.py` (canonicals, sitemap, robots, JSON-LD y las URLs de `og:image`).
+- El archivo `CNAME` de la raíz le dice a GitHub Pages qué dominio servir. Tiene que coincidir
+  con `base_url`. Si lo borras, el dominio deja de funcionar.
+- Con el dominio puesto, `javidesignlabs.github.io/myporfolio/` redirige solo al dominio.
+- `javidesignlabs` sigue siendo la marca (logotipo, tarjetas de compartir).
+- **El correo sigue en `hello@javidesignlabs.com`.** Ese dominio tiene que seguir renovándose
+  mientras el email de contacto viva ahí.
