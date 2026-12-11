@@ -173,6 +173,80 @@ PROJECTS = [
         ],
     },
     {
+        "slug": "vetlane",
+        "outcome": "A B2B portal and its clinic app on one design system",
+        "cover_img": "assets/img/vetlane/cover.webp",
+        "gallery_wide": True,
+        "gallery": [
+            ("reorder", "Reorder — a dense table with selection, sorting, inline quantities and stock status, plus a bulk bar that turns a selection into an order."),
+            ("home", "Overview — what is running low, what is arriving and which claims are waiting, before anything else."),
+            ("checkout-es", "Checkout in Spain — the market's requirements live in their own panel, next to a plain list of the rules that apply."),
+            ("checkout-fr", "The same checkout in France — same screen and components; only the rules change, because the rules are data."),
+            ("claim", "Claim wizard, step 2 — the evidence a claim needs, asked for in the order people actually have it."),
+            ("table", "The reorder table in Comfortable and Compact density — one variable collection switches row height, padding and control size."),
+        ],
+        "app_gallery": [
+            ("m-today", "Today — the delivery due this morning, a claim waiting on photos, and what to reorder."),
+            ("m-scan", "Scan to reorder — the shelf box barcode opens the product with a suggested quantity."),
+            ("m-receive", "Receive — tick the boxes in hand; the cold box asks for a probe reading before it can be signed."),
+            ("m-report", "Report a problem — photos, what happened and the lot number become a claim in the portal."),
+        ],
+        "prototype": "prototypes/vetlane/index.html",
+        "prototype_note": "The portal and the clinic app run side by side and share one state. Scan a product on the phone and it lands in the portal's cart; switch the market at checkout and the requirements change; enter a probe reading outside 2–8 °C and the app won't let the box be signed, only reported — and the claim shows up in the portal.",
+        "tag": "Concept · B2B portal + app",
+        "title": "Vetlane: A Supplies Portal for Veterinary Clinics, and the App That Goes With It",
+        "subtitle": "A self-initiated concept: one design system for a multi-market B2B portal and a companion app for the clinic team",
+        "role": "Concept, direction and every design decision; built with AI under my direction",
+        "authorship": "This is a concept I set myself, not client work, and everything in it is fictional — the company, the clinic, the people, the products and the market rules. I chose the problem, the scope and every decision written below. The Figma library, the screens and the working prototype were produced with AI (Claude) as a pair, under my direction and review: I set the structure, rejected and redid what was wrong, and checked every screen.",
+        "nda": "Most of my recent work is under NDA, so I can't show it. Vetlane exists so there is something I can show: it is built from scratch, it is not derived from any client's product, and none of its names, screens or rules come from real work. The market rules are illustrative only — not real regulation.",
+        "category": "B2B portal · Mobile app · Design system",
+        "company": "Self-initiated concept",
+        "website": None,
+        "illustration": "product-card",
+        "intro": [
+            "Vetlane is an imaginary distributor that sells medical supplies to veterinary clinics in Spain, Portugal and France. It has two products: a portal where the practice manager plans, orders and follows up, and an app the clinic team carries to the shelf and to the delivery door.",
+            "I used it to show, end to end, the kind of work I do: a design system with real structure, dense B2B components, multi-market rules handled without forking screens, and two surfaces that stay in step.",
+        ],
+        "context": "Clinic supplies are an unglamorous, high-stakes problem. Products run out mid-week, some need a licence or a prescription reference depending on the country, vaccines travel in the cold chain and must be checked at the door, and when something arrives wrong the evidence is on someone's phone, not in the portal.",
+        "problem": [
+            "Reordering is done from memory, so items run out before anyone notices.",
+            "Each market asks for different things at checkout, and a separate screen per country doesn't scale.",
+            "Cold-chain deliveries get signed for without a temperature check.",
+            "Problems found at the door become emails and photos in a chat, not claims anyone can track.",
+        ],
+        "objective": "Design one system that serves both surfaces — a dense, multi-market portal and a fast, one-handed app — so the two share components, tokens and data, and what happens on one shows up on the other.",
+        "responsibilities": [
+            "Framing the problem, the two users and the scope.",
+            "Token architecture and the component library in Figma.",
+            "Portal and app screens, and the flows between them.",
+            "A coded prototype using the same tokens, to test the connected flows for real.",
+        ],
+        "research": [
+            ("What this is based on", "No research was done for Vetlane, and I won't pretend otherwise. The problems come from patterns I've seen repeatedly in B2B ordering portals — reorders, market-specific checkout rules, claims — moved to a domain with no connection to any client of mine. A real version would start by watching a practice manager reorder and a nurse receive a delivery."),
+            ("Two users, two moments", "The practice manager plans at a desk, compares, and pays: she needs density, sorting and control. The clinic team acts standing up, mid-shift, often with one hand: they need one decision per screen. That split drove almost every choice."),
+        ],
+        "design_blocks": [
+            ("A system with layers", "Primitives for raw values, a semantic Color collection with Light and Dark modes, Spacing and radius, and a separate Density collection with Comfortable and Compact modes. Components only reference semantic tokens, and every variable has a scope and a CSS name, so the prototype uses the exact same values as Figma."),
+            ("Components for dense work", "Buttons, text fields, select and dropdown menu, checkbox, radio and toggle, badges and alerts, a quantity stepper, table header, cell and row components, tabs, segments, a market switcher, wizard steps, KPI cards, upload, navigation — and, for the app, a tab bar and a sheet handle. The table cell has seven types so a row is assembled, not drawn."),
+            ("Density as a mode, not a redesign", "The reorder table switches between Comfortable and Compact by changing one variable mode: row height goes from 52 to 40, padding and control height follow. The same table serves someone scanning and someone working through a long list."),
+            ("Markets as data", "Spain, Portugal and France share one checkout. What changes — licence, prescription reference, refrigerated delivery slots, invoice language — sits in a rules panel driven by data. The user sees exactly which rules apply, and adding a market means adding a row, not a screen."),
+            ("Status that means one thing", "Stock, cold chain and regulated status each have their own colour pair and icon, and each always appears in the same place. A vaccine row reads as cold and regulated before anyone reads its name."),
+            ("The app is not the portal, smaller", "The app does four things the portal can't do well: scan a shelf box, receive a delivery, check the cold box and report a problem with photos. It doesn't try to place orders — it fills the manager's cart. A probe reading outside 2–8 °C blocks the signature and offers the report instead."),
+        ],
+        "impact": [
+            ("One system, two surfaces", "Portal and app built from the same tokens and components, including a density mode for data-heavy views."),
+            ("Rules as data", "Three markets in one checkout, with the applicable rules shown rather than hidden."),
+            ("A prototype that connects", "Actions on the phone change the portal in the coded prototype, so the joined-up flow can be tested rather than described."),
+        ],
+        "qualitative": [],
+        "learnings": [
+            "A concept still needs constraints; giving it real-world friction (markets, cold chain) is what made the decisions worth writing down.",
+            "Density belongs in the token system. Treating it as a mode kept one table instead of two.",
+            "Designing the second surface showed what the first one was missing: the app exists because the evidence for a claim is captured at the door.",
+            "Building with AI is fast, and the speed makes review the real job: deciding what's wrong, saying why, and redoing it.",
+        ],
+    },
+    {
         "slug": "familyhub",
         "reel": True,
         "outcome": "One design system across PWA, iOS and Android",
@@ -887,6 +961,7 @@ _RETIRED = {
 _ORDER = [
     "basf-design-system",       # current DS leadership — the lead card
     "basf-customer-portal",                # the product that system runs on, multi-market
+    "vetlane",                  # public concept: system + portal + app, fully showable
     "bolttech-design-system",   # DS contribution: components, tokens, docs
     "familyhub",                # end-to-end ownership, design + build
     "saas-supply-chain",        # SaaS product depth, 40%

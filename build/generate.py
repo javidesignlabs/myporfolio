@@ -12,6 +12,7 @@ YEARS = {
     "basf-customer-portal": "2025–now",
     "basf-design-system": "2025–now",
     "familyhub": "Ongoing",
+    "vetlane": "2026",
     "saas-supply-chain": "2022–23",
     "bolttech-design-system": "2021–23",
     "partner-portals": "2021–23",
@@ -405,7 +406,7 @@ def build_project(p, next_p):
     if p.get("gallery"):
         gdir = p.get("gallery_dir", p["slug"])
         ext = p.get("gallery_ext", "webp")
-        wide = ext != "webp"
+        wide = p.get("gallery_wide", ext != "webp")
         dims = '' if wide else ' width="510" height="963"'
         shots = "\n".join(
             f'<figure class="shot" data-reveal><img src="{root}assets/img/{gdir}/{k}.{ext}" alt="{cap.split(" — ")[0]}" loading="lazy"{dims}><figcaption>{cap}</figcaption></figure>'
@@ -424,6 +425,19 @@ def build_project(p, next_p):
                 f'<figure class="shot" data-reveal><img src="{root}assets/img/{gdir}/{k}.{ext}" alt="{cap.split(" — ")[0]}" loading="lazy"><figcaption>{cap}</figcaption></figure>'
                 for k, cap in p["gallery"][1:])
             gallery = f'<div class="pblock"><span class="mono">{label}</span><div class="{cls}">{rest}</div></div>'
+
+    # Concept cases can carry a second, phone-sized gallery and a live prototype.
+    if p.get("app_gallery"):
+        gdir = p.get("gallery_dir", p["slug"])
+        app_shots = "\n".join(
+            f'<figure class="shot" data-reveal><img src="{root}assets/img/{gdir}/{k}.webp" alt="{cap.split(" — ")[0]}" loading="lazy" width="390" height="844"><figcaption>{cap}</figcaption></figure>'
+            for k, cap in p["app_gallery"])
+        gallery += f'<div class="pblock"><span class="mono">The clinic app</span><div class="shot-grid app">{app_shots}</div></div>'
+    proto_cta = ""
+    if p.get("prototype"):
+        proto_cta = (f'<div class="pblock proto-cta" data-reveal><span class="mono">Try it</span>'
+                     f'<p>{p["prototype_note"]}</p>'
+                     f'<a href="{root}{p["prototype"]}" class="btn"><span>Open the working prototype</span>{ARROW}</a></div>')
 
     # Phone-screen cases can play their screens as a reel (real UI only).
     reel = ""
@@ -462,6 +476,8 @@ def build_project(p, next_p):
     website_btn = ""
     if p["website"]:
         website_btn = f'<a href="{p["website"]}" target="_blank" rel="noopener" class="btn"><span>Visit website</span>{ARROW}</a>'
+    if p.get("prototype"):
+        website_btn += f'<a href="{root}{p["prototype"]}" class="btn"><span>Open prototype</span>{ARROW}</a>'
 
     body = f'''
   <section class="page-hero" style="padding-bottom:0;">
@@ -493,6 +509,7 @@ def build_project(p, next_p):
         </div>
         {authorship}
         {nda}
+        {proto_cta}
         <div class="pblock" data-reveal>
           <span class="mono">Context</span>
           <p>{p["context"]}</p>

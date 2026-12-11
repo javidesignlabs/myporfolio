@@ -222,3 +222,11 @@ rehecho con filtros SVG en `assets/js/glass.js` (sin dependencias, sin copiar su
 - Gluecharm se diseñó a mano. En la sección de IA aparece como "Designing for AI": un producto
   que usa IA, no un trabajo hecho con IA. Lleva sus propias etiquetas ("The AI in the product" /
   "My design") en lugar de "AI did / I did". La sección se titula "Working with AI, and for it".
+
+## v24 — Vetlane concept case + working prototype
+
+- New case `projects/vetlane.html`: a self-initiated, fictional B2B supplies portal for vet clinics and its clinic-staff app. Labelled as a concept; authorship says the Figma library, screens and prototype were built with AI under Javi's direction.
+- New prototype `prototypes/vetlane/` (vanilla HTML/CSS/JS, strict CSP, `noindex`): portal + phone side by side sharing one state — scan adds to the portal cart, market switch changes checkout rules, the probe reading gates receipt, reports become portal claims. Tokens are the Figma variables as `--vl-*`.
+- Screens exported from the VettAPP Figma file live in `assets/img/vetlane/`.
+- Generator: `gallery_wide`, `app_gallery`, `prototype` + `prototype_note` fields; prototype button in the case rail.
+- Order: Vetlane is the 3rd case, so it shows on the home page (Bolttech drops to the projects list).

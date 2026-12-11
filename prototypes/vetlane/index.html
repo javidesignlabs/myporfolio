@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vetlane prototype — portal + clinic app · Javier de la Cruz</title>
+<meta name="description" content="Working prototype of Vetlane, a fictional B2B supplies portal for veterinary clinics and its companion app for clinic staff. A self-initiated concept.">
+<meta name="robots" content="noindex, follow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="proto.css">
+<script src="proto.js" defer></script>
+</head>
+<body>
+<header class="pbar">
+  <a href="../../projects/vetlane.html">← Case study</a>
+  <span class="grow"></span>
+  <span class="mono">CONCEPT · FICTIONAL DATA · ILLUSTRATIVE ONLY</span>
+</header>
+
+<main class="stage" id="stage" data-show="portal">
+  <div class="lead">
+    <div>
+      <h1>One order, two screens</h1>
+      <p>The portal is where the practice manager plans and pays. The app is what the clinic team carries to the shelf and the delivery door. Scan, receive or report on the phone and watch the portal update.</p>
+    </div>
+    <div class="seg view-switch" role="group" aria-label="Show">
+      <button type="button" data-act="show" data-v="portal" aria-pressed="true">Portal</button>
+      <button type="button" data-act="show" data-v="app" aria-pressed="false">Clinic app</button>
+    </div>
+  </div>
+
+  <section class="portal" id="portal" aria-label="Vetlane portal">
+    <nav class="side" aria-label="Portal">
+      <div class="brand"><i>V</i>Vetlane</div>
+      <div id="nav"></div>
+      <span class="grow"></span>
+      <div class="clinic"><b>Clínica Albor</b><span class="mono">DEMO ACCOUNT · 2 SITES</span></div>
+    </nav>
+    <div class="main">
+      <div class="top">
+        <span class="crumb mono" id="crumb">OVERVIEW</span>
+        <div class="seg" role="group" aria-label="Market" id="market"></div>
+        <div class="who"><i>MR</i><div>Marta Ruiz<small>Practice manager</small></div></div>
+      </div>
+      <div class="view" id="view" tabindex="-1"></div>
+    </div>
+  </section>
+
+  <div class="phone-wrap">
+    <section class="phone" aria-label="Vetlane clinic app">
+      <div class="p-status">9:41</div>
+      <div class="p-body" id="pbody"></div>
+      <nav class="p-tabs" id="ptabs" aria-label="App"></nav>
+    </section>
+  </div>
+</main>
+<div class="toast-wrap" id="toasts" role="status" aria-live="polite"></div>
+</body>
+</html>

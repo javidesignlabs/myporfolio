@@ -1118,3 +1118,10 @@ body:has(.consent:not([hidden])) .fab-call{ opacity:0; pointer-events:none; }
 .ai-link:hover svg{ transform: translate(3px,-3px); }
 @media (max-width:860px){ .ai-grid{ grid-template-columns:1fr; } }
 @media (max-width:420px){ .ai-split{ grid-template-columns:1fr; } }
+
+/* ---------- concept cases: app gallery + prototype CTA (v24) ---------- */
+.shot-grid.app{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+@media (min-width:1280px){ .shot-grid.app{ grid-template-columns:repeat(4, minmax(0,1fr)); } }
+.proto-cta{ border:1px solid var(--line-hard); border-radius:18px; padding:22px 24px; display:flex; flex-direction:column; gap:14px; align-items:flex-start; }
+.proto-cta p{ max-width:66ch; }
+.proj-rail .btn + .btn{ margin-top:10px; }
