@@ -45,7 +45,7 @@ def header(root="", active=""):
       </nav>
       <div class="header-actions">
         <button type="button" class="theme-toggle" data-theme-toggle data-glass data-glass-bezel="12" data-glass-scale="22" data-glass-split aria-label="Switch between dark and light theme"><i></i></button>
-        <a href="{PROFILE['cal']}" target="_blank" rel="noopener" class="btn"><span>Book a call</span>{ARROW}</a>
+        <a href="{PROFILE['cal']}" target="_blank" rel="noopener" class="btn"><span>Let's talk</span>{ARROW}</a>
       </div>
       <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
     </div>
@@ -53,17 +53,17 @@ def header(root="", active=""):
   <nav class="mobile-nav" aria-label="Mobile">
       <a href="{root}index.html"><span>Home</span><span class="mono">00</span></a>
 {mobile_links}
-      <a href="{PROFILE['cal']}" target="_blank" rel="noopener"><span>Book a call</span><span class="mono">↗</span></a>
+      <a href="{PROFILE['cal']}" target="_blank" rel="noopener"><span>Let's talk</span><span class="mono">↗</span></a>
       <a href="{root}about.html" class="js-mail" {mail_attrs()}><span>Say hello</span><span class="mono">→</span></a>
   </nav>
-  <a class="fab-call" data-glass data-glass-bezel="14" data-glass-scale="26" href="{PROFILE['cal']}" target="_blank" rel="noopener">Book a call {ARROW}</a>'''
+  <a class="fab-call" data-glass data-glass-bezel="14" data-glass-scale="26" href="{PROFILE['cal']}" target="_blank" rel="noopener">Let's talk {ARROW}</a>'''
 
 
 def footer(root="", bg_word="JAVI"):
     return f'''  <footer class="site-footer">
     <span class="big-bg-word" aria-hidden="true">{bg_word}</span>
     <div class="container footer-cta fit-bound">
-      <span class="mono">Available for new projects — Las Palmas ↔ Madrid</span>
+      <span class="mono">Always connected — Las Palmas ↔ Madrid</span>
       <h2 class="t-hero"><a href="{root}about.html" class="js-mail" {mail_attrs()}><span class="fit" data-max="200">Let's work</span><br><span class="fit outline" data-max="200">together</span></a></h2>
       <a class="footer-email js-mail" href="{root}about.html" {mail_attrs()} data-show>{PROFILE["mail_user"]} at {PROFILE["mail_domain"]}</a>
     </div>
@@ -78,7 +78,7 @@ def footer(root="", bg_word="JAVI"):
       <div class="footer-links">
         <a href="{PROFILE['linkedin']}" target="_blank" rel="noopener">LinkedIn</a>
         <a href="{PROFILE['x']}" target="_blank" rel="noopener">X</a>
-        <a href="{PROFILE['cal']}" target="_blank" rel="noopener">Book a call</a>
+        <a href="{PROFILE['cal']}" target="_blank" rel="noopener">Let's talk</a>
         <a href="{PROFILE['resume']}" target="_blank" rel="noopener">Resume</a>
       </div>
       <a href="#top" class="to-top">Back to top ↑</a>

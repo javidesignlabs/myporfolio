@@ -170,7 +170,7 @@ def build_home():
           <img src="{root}{PROFILE['avatar_hero']}" alt="Javier de la Cruz" width="204" height="156">
           <div>
             <b>Javier de la Cruz</b>
-            <small>Open to collaborate</small>
+            <small>Let's talk</small>
           </div>
         </div>
       </div>
@@ -349,7 +349,7 @@ def build_about():
         <p data-reveal>I use AI the way I use any good tool: to get to a first draft, a working prototype or real code much faster — and then I do the part that still needs a designer, which is deciding what is right. This site, FamilyHub and my own automations are built that way.</p>
         <p data-reveal>Based between <b>Las Palmas de Gran Canaria and Madrid</b>, currently at <b>BASF Digital Solutions</b>.</p>
         <div class="about-ctas" data-reveal>
-          <a href="{PROFILE['cal']}" target="_blank" rel="noopener" class="btn"><span>Book a call</span>{ARROW}</a>
+          <a href="{PROFILE['cal']}" target="_blank" rel="noopener" class="btn"><span>Let's talk</span>{ARROW}</a>
           <a href="{PROFILE['resume']}" target="_blank" rel="noopener" class="btn btn--ghost"><span>Download resume</span>{ARROW}</a>
           <a href="#" class="btn btn--ghost js-mail" {mail_attrs()} data-show-inner><span>{PROFILE["mail_user"]} at {PROFILE["mail_domain"]}</span>{ARROW}</a>
         </div>

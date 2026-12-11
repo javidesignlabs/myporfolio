@@ -262,3 +262,8 @@ v20 was built from a copy that predated three commits of 12/11/2026. Restored he
 
 - The address is stored in two halves (`mail_user`, `mail_domain`) and never written whole in the repo or the built HTML. Elements carry `.js-mail` with `data-u`/`data-d`; main.js builds the `mailto:` links and visible text on load. Without JS, links fall back to the About page and the text reads "hello at javierdelacruz.com".
 - Email removed from the Person JSON-LD.
+
+## v31/v32 — Availability copy
+
+- Hero card: "Let's talk". Footer: "Always connected — Las Palmas ↔ Madrid". About photo keeps "● Available" (reads as online status).
+- "Book a call" labels read "Let's talk" (same Cal.com link).
