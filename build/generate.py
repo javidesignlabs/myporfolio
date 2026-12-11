@@ -278,8 +278,8 @@ def build_home():
 '''
     jsonld = person_jsonld()
     write("index.html", page_shell(
-        "Javier de la Cruz — Senior Product Designer · Design Systems | javidesignlabs",
-        "Senior Product Designer specialized in Design Systems who designs and builds with AI, from Figma to production code. Based between Las Palmas & Madrid, 10+ years connecting Product, Design and Engineering.",
+        "Javier de la Cruz — Senior Product Designer, Design Systems",
+        "Javier de la Cruz, Senior Product Designer specialized in design systems. Designs and builds with AI, from Figma to production code. Las Palmas & Madrid.",
         root, body, active="index.html", bg_word="JAVI", path="", jsonld=jsonld
     ))
 
@@ -306,7 +306,7 @@ def build_projects():
   </section>
 '''
     write("projects.html", page_shell(
-        "Projects — javidesignlabs",
+        "Projects — Javier de la Cruz",
         f"{len(PROJECTS)} documented case studies: design systems, SaaS platforms, e-commerce and TV apps.",
         root, body, active="projects.html", bg_word="WORK", path="projects.html"
     ))
@@ -375,7 +375,7 @@ def build_about():
   </section>
 '''
     write("about.html", page_shell(
-        "About — Javier de la Cruz | javidesignlabs",
+        "About — Javier de la Cruz",
         "Senior Product Designer specialized in Design Systems, designing and building with AI. 10+ years across SaaS, e-commerce and component libraries. Based between Las Palmas and Madrid.",
         root, body, active="about.html", bg_word="JAVI", path="about.html", jsonld=person_jsonld()
     ))
@@ -397,7 +397,7 @@ def build_404():
   </section>
 '''
     write("404.html", page_shell(
-        "404 — javidesignlabs", "Page not found.",
+        "Page not found — Javier de la Cruz", "Page not found.",
         "", body, bg_word="404"
     ))
 
@@ -579,8 +579,8 @@ def build_project(p, next_p):
   </section>
 '''
     write(f'projects/{p["slug"]}.html', page_shell(
-        f'{p["title"]} — javidesignlabs',
-        p["subtitle"],
+        f'{p.get("seo_title", p["title"])} — Javier de la Cruz',
+        p.get("seo_desc", p["subtitle"]),
         root, body, bg_word="CASE", path=f'projects/{p["slug"]}.html', jsonld=project_jsonld(p),
         og_image=p["slug"]
     ))
@@ -591,7 +591,7 @@ def build_project(p, next_p):
 def build_system():
     from system_page import system_body
     write("system.html", page_shell(
-        "The design system behind this site — javidesignlabs",
+        "The design system behind this site — Javier de la Cruz",
         "Colour, type and motion tokens, live components and the rules they enforce: the design system this portfolio is built on, in a dark and a light theme.",
         "", system_body(ARROW, work_rows), active="system.html", bg_word="SYSTEM", path="system.html"
     ))
@@ -601,6 +601,7 @@ def build_system():
 # SEO: JSON-LD, sitemap, robots
 # ----------------------------------------------------------------
 import json as _json
+from datetime import date as _date
 
 def person_jsonld():
     base = PROFILE["base_url"].rstrip("/")
@@ -611,7 +612,7 @@ def person_jsonld():
         "alternateName": "Javi de la Cruz",
         "jobTitle": "Senior Product Designer",
         "url": base + "/",
-        "image": PROFILE["avatar_about"],
+        "image": base + "/" + PROFILE["avatar_about"],
         "email": "mailto:" + PROFILE["mailto"],
         "sameAs": [PROFILE["linkedin"], PROFILE["x"]],
         "worksFor": {"@type": "Organization", "name": "BASF Digital Solutions"},
@@ -643,7 +644,7 @@ def build_seo_files():
     base = PROFILE["base_url"].rstrip("/")
     urls = ["", "projects.html", "about.html", "system.html", "privacy.html"] + [f'projects/{p["slug"]}.html' for p in PROJECTS]
     entries = "\n".join(
-        f"  <url><loc>{base}/{u}</loc></url>" for u in urls
+        f"  <url><loc>{base}/{u}</loc><lastmod>{_date.today().isoformat()}</lastmod></url>" for u in urls
     )
     sitemap = f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{entries}\n</urlset>\n'
     write("sitemap.xml", sitemap)
@@ -684,7 +685,7 @@ def build_privacy():
         </div>
         <div class="pblock">
           <span class="mono">Third-party content</span>
-          <p>Project images and photos on this site are served from Framer's content delivery network (framerusercontent.com). When your browser loads those images, it makes a standard HTTP request to that CDN, which — like any web request — includes your IP address. No other data is transmitted.</p>
+          <p>Every image, font and script on this site is served from this domain, except Microsoft Clarity, which only loads if you accept it. Your browser doesn't contact any other content network to show this site.</p>
           <p>External links (LinkedIn, X, Cal.com, Dropbox, client websites) take you to third-party sites governed by their own privacy policies.</p>
         </div>
         <div class="pblock">
@@ -700,7 +701,7 @@ def build_privacy():
   </section>
 '''
     write("privacy.html", page_shell(
-        "Privacy — javidesignlabs",
+        "Privacy — Javier de la Cruz",
         "This site sets no cookies and uses no tracking. Fonts are self-hosted; here's exactly what happens when you visit.",
         "", body, bg_word="LEGAL", path="privacy.html"
     ))

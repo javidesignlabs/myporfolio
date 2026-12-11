@@ -242,3 +242,10 @@ rehecho con filtros SVG en `assets/js/glass.js` (sin dependencias, sin copiar su
 
 - Hero opens with "Hi, I'm Javi." and a one-line positioning; meta labels kept.
 - New home section "Good vibes, clear talk" (before Team feedback): three points on how Javi works with people, from his own description.
+
+## v27 — SEO pass + no third-party images
+
+- All photos and covers now served from this domain (assets/img/profile, assets/img/<slug>/cover.*). Framer removed from the CSP and the privacy page.
+- SaaS Supply Chain cover replaced by an abstract illustration (cover.svg). The old cover.webp showed an internal login screen: delete it from the repo with `git rm`.
+- Titles end in "Javier de la Cruz"; og:site_name updated. Per-case `seo_title` / `seo_desc` keep titles ≤ 65 and descriptions 110–158 chars.
+- Sitemap carries <lastmod>.

@@ -12,10 +12,9 @@ PROFILE = {
     # Microsoft Clarity: paste your project ID from clarity.microsoft.com (Settings → Overview).
     # Leave empty ("") to disable analytics entirely (no banner will be shown).
     "clarity_id": "xja19yd80b",
-    "avatar_hero": "https://framerusercontent.com/images/Bv3kCGt7CVS9r8dtdbxDJa5hHY.jpeg",
-    "avatar_about": "https://framerusercontent.com/images/UdHGJxJMIvCQPbsnF3793NhTyzw.jpg",
-    "avatar_footer": "https://framerusercontent.com/images/P6TXEOXYaHG6z5IeGjc5TZIwFXM.jpg",
-    "hero_graphic": "https://framerusercontent.com/images/EMwh8pAhkhVzPNPRsoohSuFfQ.jpeg",
+    "avatar_hero": "assets/img/profile/hero.webp",
+    "avatar_about": "assets/img/profile/about.webp",
+    "avatar_footer": "assets/img/profile/footer.webp",
     "linkedin": "https://www.linkedin.com/in/jdelacruztel/?locale=en_US",
     "linkedin_recs": "https://www.linkedin.com/in/jdelacruztel/details/recommendations/",
     "x": "https://x.com/bynneh",
@@ -106,6 +105,8 @@ AI_WORK = [
 PROJECTS = [
     {
         "slug": "basf-design-system",
+        "seo_title": 'Consolidating Legacy Design Systems',
+        "seo_desc": 'How several legacy design systems became one token-based library, connecting product, design and engineering on a global agricultural platform.',
         "cover_img": "assets/img/basf-design-system/cover.svg",
         "tag": "Design system",
         "title": "Consolidating Legacy Design Systems into One Token-Based Library",
@@ -174,6 +175,8 @@ PROJECTS = [
     },
     {
         "slug": "vetlane",
+        "seo_title": 'Vetlane: Vet Supplies Portal and App',
+        "seo_desc": 'A concept B2B supplies portal for veterinary clinics and its companion app, built on one design system, with a working prototype.',
         "outcome": "A B2B portal and its clinic app on one design system",
         "cover_img": "assets/img/vetlane/cover.webp",
         "gallery_wide": True,
@@ -248,6 +251,8 @@ PROJECTS = [
     },
     {
         "slug": "velomend",
+        "seo_title": 'Velomend: Repair Routing Rules',
+        "seo_desc": 'A concept ops tool that routes repair jobs for a shared e-bike and e-scooter fleet, with rules written as sentences and a working prototype.',
         "outcome": "A rules engine that ops people can read out loud",
         "cover_img": "assets/img/velomend/cover.webp",
         "gallery_wide": True,
@@ -316,6 +321,8 @@ PROJECTS = [
     },
     {
         "slug": "familyhub",
+        "seo_title": 'FamilyHub: A Self-Hosted Family Platform',
+        "seo_desc": 'From a single recipe tool to a PWA and native iOS and Android apps for a family: designed, built and hosted end to end on a home server.',
         "reel": True,
         "outcome": "One design system across PWA, iOS and Android",
         "cover_img": "assets/img/familyhub/cover.webp",
@@ -380,8 +387,10 @@ PROJECTS = [
     },
     {
         "slug": "saas-supply-chain",
+        "seo_title": 'Designing a Supply Chain SaaS',
+        "seo_desc": 'Designing one tool for repair centres, the supply chain team and customer service, replacing spreadsheets and emails with a shared source of truth.',
         "outcome": "40% more operational efficiency",
-        "cover_img": "https://framerusercontent.com/images/BpCaafId9OJ1JASCegLAJX3k.jpg",
+        "cover_img": "assets/img/saas-supply-chain/cover.svg",
         "tag": "SaaS",
         "title": "SaaS Supply Chain Service",
         "subtitle": "Optimizing Repair Center Management: A User-Centered Approach to Streamline Operations and Enhance Customer Experience",
@@ -432,6 +441,8 @@ PROJECTS = [
     },
     {
         "slug": "basf-customer-portal",
+        "seo_title": 'One Portal, Many Markets',
+        "seo_desc": 'Designing a B2B customer portal for ordering, financial documents and service, where each new market is a design constraint, not a translation job.',
         "outcome": "One portal that behaves correctly in every market it opens in",
         "cover_img": "assets/img/basf-customer-portal/cover.svg",
         "tag": "Enterprise product",
@@ -495,8 +506,10 @@ PROJECTS = [
     },
     {
         "slug": "bolttech-design-system",
+        "seo_title": "Contributing to Bolttech's Design System",
+        "seo_desc": "My contribution to an insurtech's shared design system: components, design tokens and documentation for a product scaling across markets.",
         "outcome": "Components and tokens for the first shared library",
-        "cover_img": "https://framerusercontent.com/images/frKhVknw8YUYEnhirTjNLuXz3e4.png",
+        "cover_img": "assets/img/bolttech-design-system/cover.webp",
         "tag": "Design system",
         "title": "Contributing to Bolttech's Design System: Components and Tokens",
         "subtitle": "Building the pieces of a shared library for an insurtech scaling across markets",
@@ -557,8 +570,10 @@ PROJECTS = [
     },
     {
         "slug": "partner-portals",
+        "seo_title": 'Redesigning Partner Portals at Bolttech',
+        "seo_desc": 'A user-centred redesign of B2B and B2C partner portals for an insurtech: faster access, clearer tasks and a structure built for many brands.',
         "outcome": "15% faster access times",
-        "cover_img": "https://framerusercontent.com/images/wvmDSEbjdRvEPLWhtyWIUhJrjnM.jpg",
+        "cover_img": "assets/img/partner-portals/cover.webp",
         "tag": "Desktop and Mobile",
         "title": "Enhancing Partner Portals: A User-Centered Redesign for Bolttech",
         "subtitle": "Optimizing B2B and B2C Interfaces to Improve User Experience and Operational Efficiency",
@@ -613,8 +628,10 @@ PROJECTS = [
     },
     {
         "slug": "saas-process-modeling",
+        "seo_title": 'SaaS Process Modeling',
+        "seo_desc": 'Designing a product that uses AI to turn ideas into technical specifications, from a blank process to an implementation-ready plan.',
         "outcome": "Technical specs written by non-technical users",
-        "cover_img": "https://framerusercontent.com/images/LdMym2jStT80OZnoQwnKx2fViQ.png",
+        "cover_img": "assets/img/saas-process-modeling/cover.webp",
         "tag": "SaaS",
         "title": "SaaS Process Modeling: Transforming ideas into technical specifications",
         "subtitle": "Leveraging AI to bridge the gap between concept and implementation",
@@ -666,8 +683,10 @@ PROJECTS = [
     },
     {
         "slug": "payment-renewal",
+        "seo_title": 'Redesigning Payment and Renewal',
+        "seo_desc": 'Redesigning payment and renewal journeys for a sports streaming service, using research and testing to lift conversion and retention.',
         "outcome": "17% more renewal retention",
-        "cover_img": "https://framerusercontent.com/images/cD4x3P1lTyys2SAT5dwR7XDFHc.jpg",
+        "cover_img": "assets/img/payment-renewal/cover.webp",
         "tag": "UX UI",
         "title": "Redesigning Payment and Renewal Experiences",
         "subtitle": "Optimizing User Journeys for Better Conversion Rates and Customer Satisfaction",
@@ -723,7 +742,7 @@ PROJECTS = [
     },
     {
         "slug": "landing-pages-dorna",
-        "cover_img": "https://framerusercontent.com/images/fZ1pkS8agnYCFJxMfCpxOBApYHM.jpg",
+        "cover_img": "assets/img/landing-pages-dorna/cover.webp",
         "tag": "Ecommerce",
         "title": "Designing High-Conversion Landing Pages for Dorna Sports",
         "subtitle": "Enhancing User Engagement and Subscription Rates for MotoGP and WorldSBK",
@@ -771,7 +790,7 @@ PROJECTS = [
     {
         "slug": "roku-tv-app",
         "outcome": "VideoPass brought to living-room TV",
-        "cover_img": "https://framerusercontent.com/images/ZRTgPOqsEFBPpnqCdGGu0cRdo.jpg",
+        "cover_img": "assets/img/roku-tv-app/cover.webp",
         "tag": "TV App",
         "title": "Designing the Dorna Sports TV App for Roku",
         "subtitle": "Enhancing the Viewing Experience for MotoGP Fans",
@@ -823,7 +842,7 @@ PROJECTS = [
     },
     {
         "slug": "email-marketing-dorna",
-        "cover_img": "https://framerusercontent.com/images/d4nXOdOgdBcjb1Dp11Nynt8zWwU.png",
+        "cover_img": "assets/img/email-marketing-dorna/cover.webp",
         "tag": "Marketing and Social",
         "title": "Optimizing Email Marketing Campaigns for Dorna Sports",
         "subtitle": "User Engagement and Conversion Rates through Strategic Design",
@@ -870,8 +889,10 @@ PROJECTS = [
     },
     {
         "slug": "desigual-product-card",
+        "seo_title": "Redesigning Desigual's Product Card",
+        "seo_desc": "Redesigning the product card on Desigual's product detail page to present garments better and lift conversion, with the results measured.",
         "outcome": "23% conversion lift, A/B tested",
-        "cover_img": "https://framerusercontent.com/images/vzJyFGpXcQ9lR7XsRFRhBVqv4Zc.jpg",
+        "cover_img": "assets/img/desigual-product-card/cover.webp",
         "tag": "Ecommerce",
         "title": "Redesigning Desigual's Product Card on the PDP",
         "subtitle": "Optimizing Product Presentation to Boost Conversion Rates",
@@ -925,7 +946,7 @@ PROJECTS = [
     },
     {
         "slug": "desigual-store-locator",
-        "cover_img": "https://framerusercontent.com/images/YaBCZWUNg2hxXOIdxZWP6XhA2g.jpg",
+        "cover_img": "assets/img/desigual-store-locator/cover.webp",
         "tag": "Ecommerce",
         "title": "Designing Desigual's Store Locator to Improve Accessibility",
         "subtitle": "How to integrate a new store locator into the mobile App.",
