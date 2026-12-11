@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velomend prototype — repair routing rules · Javier de la Cruz</title>
+<meta name="description" content="Working prototype of Velomend, a fictional operations tool that routes repair jobs for a shared e-bike and e-scooter fleet to the right workshop. A self-initiated concept.">
+<meta name="robots" content="noindex, follow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="proto.css">
+<script src="proto.js" defer></script>
+</head>
+<body>
+<header class="pbar">
+  <a href="../../projects/velomend.html">← Case study</a>
+  <span class="grow"></span>
+  <span class="mono">CONCEPT · FICTIONAL DATA</span>
+</header>
+<div class="app">
+  <nav class="side" aria-label="Velomend">
+    <div class="brand"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h6.5"/></svg></i><div><b>Velomend</b><span class="mono muted">FLEET REPAIR OPS</span></div></div>
+    <div id="nav"></div>
+    <span class="grow"></span>
+    <div class="who"><b>Iker Soto</b><span class="muted" style="font-size:13px">Ops lead · 3 cities</span></div>
+  </nav>
+  <main class="main" id="main" tabindex="-1"></main>
+</div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -230,3 +230,10 @@ rehecho con filtros SVG en `assets/js/glass.js` (sin dependencias, sin copiar su
 - Screens exported from the VettAPP Figma file live in `assets/img/vetlane/`.
 - Generator: `gallery_wide`, `app_gallery`, `prototype` + `prototype_note` fields; prototype button in the case rail.
 - Order: Vetlane is the 3rd case, so it shows on the home page (Bolttech drops to the projects list).
+
+## v25 — Velomend concept case + working prototype
+
+- New case `projects/velomend.html`: fictional ops tool that routes repair jobs for a shared e-bike/e-scooter fleet to workshops. Concept, not derived from any client product; same authorship wording as Vetlane.
+- New prototype `prototypes/velomend/` with a real rules engine over a week of seeded fictional jobs: reorder/toggle rules, shadowed-rule detection and fix, builder with live replay preview and auto-placement, CSV import with inline fixes, jobs board with rule traceability, manual pick, and a workshop view. IBM Plex fonts (OFL) bundled locally.
+- Figma source: "Velomend — concept" in Javi's personal team.
+- Order: Velomend is the 4th case (home shows BASF DS, BASF portal, Vetlane, Velomend).

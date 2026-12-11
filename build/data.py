@@ -247,6 +247,74 @@ PROJECTS = [
         ],
     },
     {
+        "slug": "velomend",
+        "outcome": "A rules engine that ops people can read out loud",
+        "cover_img": "assets/img/velomend/cover.webp",
+        "gallery_wide": True,
+        "gallery": [
+            ("rules", "Routing rules — every rule is a sentence, in the order it runs, with how many jobs it took last week. A rule that can never fire is flagged, with the fix."),
+            ("builder", "Rule builder — tokens instead of forms. The panel on the right replays last week's jobs through the new rule before it is saved, and shows where each job would move."),
+            ("import", "Importing workshops — only the problem rows are shown, each with the reason and an inline fix. The 38 good rows stay out of the way."),
+            ("jobs", "Repair jobs — every job says which rule sent it where. A job with no rule can be picked by hand, or turned into the rule that was missing."),
+            ("components", "The component library — buttons, tags, toggles, fields, selects, the rule tokens, navigation and table cells, all bound to tokens."),
+        ],
+        "prototype": "prototypes/velomend/index.html",
+        "prototype_note": "The prototype runs a real rules engine over a week of fictional jobs. Reorder or switch off a rule and every count updates; fix the rule that never fires; edit a rule and watch the preview replay last week's jobs; import a spreadsheet of workshops, fix the three bad rows, then create the rule that sends Lyon's e-bikes to them — and the unrouted queue shrinks.",
+        "tag": "Concept · Ops tool",
+        "title": "Velomend: Routing Repair Jobs With Rules People Can Read",
+        "subtitle": "A self-initiated concept: an operations tool that decides which workshop fixes each broken e-bike and e-scooter in a shared fleet",
+        "role": "Concept, direction and every design decision; built with AI under my direction",
+        "authorship": "This is a concept I set myself, not client work, and everything in it is fictional — the operator, the workshops, the cities' data and the numbers. The problem is one I've worked on before in a different industry; the product, the screens and the system here were designed from scratch. I chose the scope and every decision written below. The Figma library, the screens and the working prototype were produced with AI (Claude) as a pair, under my direction and review.",
+        "nda": "Most of my recent work is under NDA, so I can't show it. Velomend exists so there is something I can show about designing rules engines and data-heavy admin tools. None of its names, screens or data come from real work.",
+        "category": "Ops tool · Rules engine · Design system",
+        "company": "Self-initiated concept",
+        "website": None,
+        "illustration": "product-card",
+        "intro": [
+            "Velomend is an imaginary operations tool for a company that runs shared e-bikes and e-scooters in Barcelona, Lisboa and Lyon. Every day, vehicles break. Each repair job has to reach a workshop that is in the right city, can handle that fault, is certified for that vehicle and still has capacity.",
+            "Rules decide where each job goes. The hard part isn't writing a rule; it's knowing what a set of rules will actually do, and finding out why a job ended up in the wrong place.",
+        ],
+        "context": "Routing logic in ops tools usually lives in forms: a stack of dropdowns per rule, saved into a list nobody reads as a whole. The person who owns it can't tell which rule caught a job, whether a new rule will steal jobs from another, or that a rule has silently stopped working because a broader one sits above it.",
+        "problem": [
+            "Rules are written as forms, so nobody can read the whole set and see what it does.",
+            "Order matters, but the interface hides it: a narrow rule below a broad one never fires, and nothing says so.",
+            "Saving a rule is a leap of faith — the first time you see its effect is in production.",
+            "Workshops arrive as spreadsheets, and one bad row blocks the whole import.",
+            "When a job goes to the wrong place, there's no trail back to the rule that sent it.",
+        ],
+        "objective": "Make routing rules something an ops lead can read, predict and repair on their own: rules as sentences, order made visible, effects shown before saving, and every job traceable to the rule that routed it.",
+        "responsibilities": [
+            "Framing the problem and the operator's day.",
+            "Token architecture and the component library in Figma.",
+            "The rules, builder, import and jobs screens.",
+            "A coded prototype with a working rules engine, to test the interactions for real.",
+        ],
+        "research": [
+            ("What this is based on", "No research was done for Velomend. The problems are ones I've seen in operations tooling, moved to a domain with no connection to past clients. A real version would start by sitting with the person who owns the routing and watching them debug a misrouted job."),
+            ("The operator", "One ops lead owns the rules for three cities. They aren't an engineer, they are interrupted constantly, and when something goes wrong it's their name on it. They need to be confident before they change anything."),
+        ],
+        "design_blocks": [
+            ("Rules as sentences", "Each rule reads as “When vehicle is e-scooter and city is Lisboa → send to Oficina Alcântara”. The editable parts are tokens inside the sentence, so the rule and its form are the same thing. The whole list reads top to bottom, the way the engine runs it."),
+            ("Order you can see, and fix", "Rules are numbered and show what they caught last week. If a rule is hidden by a broader one above it, the row turns amber, says it never fires and offers the one-click fix: move it above. When saving, Velomend places a new rule where it will actually work."),
+            ("Preview before you commit", "The builder replays last week's jobs through the rules with the new one in place. It shows how many jobs it would take, where they were going before, and whether the destination has the capacity for them."),
+            ("Imports that ask about the exceptions", "A spreadsheet of 41 workshops shows the three rows with problems, each with its reason and an inline field to fix it. You can fix them, or skip them and import the rest."),
+            ("Every job is traceable", "The jobs board shows the rule that routed each job. Jobs that fell through have a reason in plain words and two ways out: pick a workshop now, or turn the gap into a rule."),
+            ("Two views of the same jobs", "Operations see everything and why. A workshop sees only its own jobs and the reported fault — not the rules, and not other workshops."),
+        ],
+        "impact": [
+            ("Rules you can read", "The full routing logic reads as a list of sentences in the order it runs."),
+            ("Mistakes caught before they ship", "Shadowed rules are flagged, and every change is previewed against last week's jobs."),
+            ("A working engine", "The prototype routes a week of fictional jobs for real, so the interactions can be tried, not just looked at."),
+        ],
+        "qualitative": [],
+        "learnings": [
+            "For rules engines, the hardest UX problem is order, not syntax. Making order visible fixed more than any form could.",
+            "A preview turns a scary save into a small, checkable step — the same principle as a diff before a commit.",
+            "Import flows should be designed around the bad rows; the good ones just need to stay out of the way.",
+            "Building with AI is fast, and the speed makes review the real job: deciding what's wrong, saying why, and redoing it.",
+        ],
+    },
+    {
         "slug": "familyhub",
         "reel": True,
         "outcome": "One design system across PWA, iOS and Android",
@@ -962,6 +1030,7 @@ _ORDER = [
     "basf-design-system",       # current DS leadership — the lead card
     "basf-customer-portal",                # the product that system runs on, multi-market
     "vetlane",                  # public concept: system + portal + app, fully showable
+    "velomend",                 # public concept: rules engine + admin tool, fully showable
     "bolttech-design-system",   # DS contribution: components, tokens, docs
     "familyhub",                # end-to-end ownership, design + build
     "saas-supply-chain",        # SaaS product depth, 40%

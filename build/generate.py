@@ -13,6 +13,7 @@ YEARS = {
     "basf-design-system": "2025–now",
     "familyhub": "Ongoing",
     "vetlane": "2026",
+    "velomend": "2026",
     "saas-supply-chain": "2022–23",
     "bolttech-design-system": "2021–23",
     "partner-portals": "2021–23",
