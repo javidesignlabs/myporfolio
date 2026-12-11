@@ -665,7 +665,12 @@ def build_seo_files():
     )
     sitemap = f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{entries}\n</urlset>\n'
     write("sitemap.xml", sitemap)
-    robots = f"User-agent: *\nAllow: /\n\nSitemap: {base}/sitemap.xml\n"
+    # Search engines and AI *search* assistants may read the site (so recruiters can
+    # still find it); crawlers that collect data to *train* AI models are refused.
+    no_train = ["GPTBot", "ClaudeBot", "anthropic-ai", "Google-Extended", "Applebot-Extended",
+                "CCBot", "Bytespider", "meta-externalagent", "Amazonbot", "cohere-ai", "Diffbot"]
+    robots = ("".join(f"User-agent: {b}\nDisallow: /\n\n" for b in no_train)
+              + f"User-agent: *\nAllow: /\n\nSitemap: {base}/sitemap.xml\n")
     write("robots.txt", robots)
 
 
@@ -674,7 +679,7 @@ def build_privacy():
   <section class="page-hero" style="padding-bottom:0;">
     <div class="container">
       <span class="mono">Legal</span>
-      <h1 class="t-giant">Privacy</h1>
+      <h1 class="t-giant">Privacy &amp; legal</h1>
       <p class="lede" data-reveal>The short version: this site doesn't track you.</p>
     </div>
   </section>
@@ -709,6 +714,13 @@ def build_privacy():
           <span class="mono">Hosting</span>
           <p>This site is hosted on GitHub Pages. GitHub may collect technical information such as IP addresses in its server logs for security purposes, as described in <b>GitHub's privacy statement</b>.</p>
         </div>
+        <div class="pblock" id="copyright">
+          <span class="mono">Copyright &amp; use of this content</span>
+          <p>Unless stated otherwise, the text, case studies, diagrams, illustrations, concept designs, prototypes and code on this site are &copy; Javier de la Cruz. All rights reserved.</p>
+          <p>You may link to any page and quote short extracts with credit and a link back. Anything else — copying or republishing images or case studies, presenting this work as your own, using it in your portfolio, or using it to train AI models — needs my written permission.</p>
+          <p>Work I did for employers and clients is shown for portfolio purposes only. Those products, brand names and trademarks belong to their owners, and internal material has been redrawn or left out. Testimonials are quoted in their authors' own words. Fonts are used under their open-source licences.</p>
+          <p>If you find this work used without permission, please tell me at {mail_text()}. I will ask for it to be removed and, if necessary, take legal action under Spanish intellectual property law (Real Decreto Legislativo 1/1996).</p>
+        </div>
         <div class="pblock">
           <span class="mono">Contact</span>
           <p>If you email me or book a call, I will use your contact details only to reply to you. Questions about this policy: {mail_text()}.</p>
@@ -718,8 +730,8 @@ def build_privacy():
   </section>
 '''
     write("privacy.html", page_shell(
-        "Privacy — Javier de la Cruz",
-        "This site sets no cookies and uses no tracking. Fonts are self-hosted; here's exactly what happens when you visit.",
+        "Privacy & legal — Javier de la Cruz",
+        "What happens when you visit this site, and how its content may be used. Analytics load only with consent; fonts are self-hosted.",
         "", body, bg_word="LEGAL", path="privacy.html"
     ))
 

@@ -292,3 +292,10 @@ All data is illustrative; no Dorna logos or race photography. Fonts (Barlow, Bar
 ## v36 — name instead of brand
 
 Header logo, footer, share cards and the redirect page now say "Javier de la Cruz" instead of "javidesignlabs". The name stays on one line down to 320px.
+
+## v37 — copyright notice
+
+- Footer: "© year Javier de la Cruz · All rights reserved", linking to "Privacy & legal".
+- Privacy page renamed "Privacy & legal", with a Copyright & use section (all rights reserved; links and short quotes with credit are fine; client brands belong to their owners; removal request and legal action under Spanish IP law).
+- robots.txt refuses AI-training crawlers (GPTBot, ClaudeBot, Google-Extended, CCBot…) while search engines and AI search assistants can still index the site.
+- Case images can't be dragged to the desktop (a deterrent, not protection).

@@ -84,8 +84,8 @@ def footer(root="", bg_word="JAVI"):
       <a href="#top" class="to-top">Back to top ↑</a>
     </div>
     <div class="container footer-meta" style="border-top:none;padding-top:0;">
-      <span class="mono">© <span id="year"></span> Javier de la Cruz</span>
-      <a class="mono" href="{root}privacy.html" style="color:var(--smoke);">Privacy</a>
+      <span class="mono">© <span id="year"></span> Javier de la Cruz · All rights reserved</span>
+      <a class="mono" href="{root}privacy.html" style="color:var(--smoke);">Privacy &amp; legal</a>
     </div>
   </footer>'''
 

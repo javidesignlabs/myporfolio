@@ -1158,3 +1158,6 @@ body:has(.consent:not([hidden])) .fab-call{ opacity:0; pointer-events:none; }
 .brand{white-space:nowrap}
 @media (max-width:380px){.brand{font-size:.8rem;letter-spacing:0}}
 @media (max-width:340px){.brand{font-size:.7rem}}
+
+/* Discourage casual drag-to-desktop of case images (not a real protection). */
+.shot img,.proj-cover img,.revisit-shots img{-webkit-user-drag:none;user-select:none}
