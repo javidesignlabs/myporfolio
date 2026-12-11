@@ -216,3 +216,9 @@ rehecho con filtros SVG en `assets/js/glass.js` (sin dependencias, sin copiar su
   JSON-LD (`knowsAbout`) mencionan que diseñas y construyes con IA. Nueva capacidad
   "Designing & building with AI".
 - La tarjeta de compartir del sitio dice "Design Systems · Built with AI" (`ogimages.py`).
+
+## v23 — Gluecharm no está hecho con IA (12/2026)
+
+- Gluecharm se diseñó a mano. En la sección de IA aparece como "Designing for AI": un producto
+  que usa IA, no un trabajo hecho con IA. Lleva sus propias etiquetas ("The AI in the product" /
+  "My design") en lugar de "AI did / I did". La sección se titula "Working with AI, and for it".

@@ -65,6 +65,8 @@ CAPABILITIES = [
 
 # "AI in the loop" on the home page. Each item is something Javi actually does,
 # with its evidence. Keep the split honest: what the AI produced, what he decided.
+# Not every item was made WITH AI: Gluecharm was designed by hand and only uses AI
+# inside the product, so it carries its own labels. Never present it as AI-made.
 AI_WORK = [
     {
         "kicker": "Building",
@@ -83,11 +85,12 @@ AI_WORK = [
         "href": "projects/familyhub.html", "cta": "Read the case",
     },
     {
-        "kicker": "AI as the material",
+        # Designed entirely by hand: AI is inside the product, not in how it was made.
+        "kicker": "Designing for AI",
         "title": "Gluecharm",
-        "body": "An AI tool that turns a product idea into technical specifications. AI was good at structure and bad at judgement, so the interface made editing its output as easy as generating it.",
-        "ai": "A consistent skeleton in seconds",
-        "me": "Making the output reviewable, editable and worth trusting",
+        "body": "Designed by hand, start to finish: a tool that uses AI to turn a product idea into technical specifications. The AI was good at structure and bad at judgement, so the interface made editing its output as easy as generating it.",
+        "ai_label": "The AI in the product", "ai": "A consistent skeleton in seconds",
+        "me_label": "My design", "me": "Making that output reviewable, editable and worth trusting",
         "href": "projects/saas-process-modeling.html", "cta": "Read the case",
     },
     {

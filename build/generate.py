@@ -99,8 +99,8 @@ def ai_section(root):
   <h3>{w["title"]}</h3>
   <p>{w["body"]}</p>
   <dl class="ai-split">
-    <div><dt class="mono">AI did</dt><dd>{w["ai"]}</dd></div>
-    <div><dt class="mono">I did</dt><dd>{w["me"]}</dd></div>
+    <div><dt class="mono">{w.get("ai_label", "AI did")}</dt><dd>{w["ai"]}</dd></div>
+    <div><dt class="mono">{w.get("me_label", "I did")}</dt><dd>{w["me"]}</dd></div>
   </dl>
   {link}
 </article>''')
@@ -110,9 +110,9 @@ def ai_section(root):
       <div class="sect-head">
         <div>
           <span class="mono">AI in the loop</span>
-          <h2 class="t-sect">Designed with AI, <span class="outline">built</span> with AI</h2>
+          <h2 class="t-sect">Working with AI, <span class="outline">and for it</span></h2>
         </div>
-        <p class="ai-lede" data-reveal>AI gets me to a first draft, a prototype or working code in a fraction of the time. Deciding what to build, what is right and what ships is still the job — so every case below says which part was which.</p>
+        <p class="ai-lede" data-reveal>AI gets me to a first draft, a prototype or working code in a fraction of the time; deciding what is right is still my job. I also design products that use AI, by hand. Each case says which is which.</p>
       </div>
       <div class="ai-grid">
 {chr(10).join(cards)}
