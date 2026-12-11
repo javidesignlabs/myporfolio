@@ -685,6 +685,25 @@ PROJECTS = [
     },
     {
         "slug": "payment-renewal",
+        "prototype": "prototypes/dorna/renewal/index.html",
+        "revisit": {
+            "intro": "The 2019 flow fixed the two moments the logs pointed at, but it was built on a desktop-first account page from its time. Rebuilt mobile-first, the same decisions get clearer: the renewal is a separate, visible thing from the season you're watching.",
+            "changes": [
+                "Status first: the account opens on what you have now, what happens next and the date you can still change it.",
+                "Plans compared by what you'll actually pay for the season, with the current choice marked — not by a headline price.",
+                "Every change says what is charged today (usually nothing) and when the new plan starts, then offers an undo.",
+                "A failed payment keeps you watching during a short grace period and shows the retry dates, instead of a generic error page.",
+                "Turning off renewal says plainly what you keep and what you lose, with both options at the same weight.",
+            ],
+            "images": [
+                ("revisit-r1-account", "Account — what you have now, what renews next, and until when you can change it.", "phone"),
+                ("revisit-r2-manage", "Manage renewal — plans compared by season total; the change starts when this season ends.", "phone"),
+                ("revisit-r3-confirm", "Confirmation — a summary, and an undo until the deadline.", "phone"),
+                ("revisit-r4-failed", "Payment failed — a reason, a grace period and the retry dates.", "phone"),
+                ("revisit-r5-turnoff", "Turning off renewal — what you keep, what you lose, no guilt trip.", "phone"),
+            ],
+            "note": "A personal 2026 revisit of my own 2019 work, not what shipped. Built on the original flows; prices, dates and the grace period are illustrative, and there is no new research behind it.",
+        },
         "seo_title": 'Redesigning Payment and Renewal',
         "seo_desc": 'Redesigning payment and renewal journeys for a sports streaming service, using research and testing to lift conversion and retention.',
         "outcome": "17% more renewal retention",
@@ -744,6 +763,23 @@ PROJECTS = [
     },
     {
         "slug": "landing-pages-dorna",
+        "prototype": "prototypes/dorna/landing/index.html",
+        "outcome": 'Subscription landings for two championships',
+        "seo_title": 'Designing VideoPass Landing Pages',
+        "seo_desc": 'Designing the VideoPass subscription landings for MotoGP and WorldSBK from 2016 to 2021, plus how I would redesign them today.',
+        "revisit": {
+            "intro": "The original landings were built season by season around big race photography and a row of plan boxes. Today I'd make the decision easier rather than louder: one page that answers price, schedule and the doubts people have before paying.",
+            "changes": [
+                "Plans compared on what the season costs, with the best value marked and its per-round price spelled out.",
+                "What's included as six plain facts instead of marketing copy around photos.",
+                "The next round's schedule in the visitor's local time, so the page answers \"when can I watch\".",
+                "Renewal and cancellation explained before checkout, in the fine print and in the FAQ.",
+            ],
+            "images": [
+                ("revisit-landing", "Subscribe landing, desktop — plans, what's included, this weekend's schedule and the questions people ask before paying.", "wide"),
+            ],
+            "note": "A personal 2026 revisit of my own work, not what shipped. Prices are the original ones; dates and schedule are illustrative. No race photography is used.",
+        },
         "cover_img": "assets/img/landing-pages-dorna/cover.webp",
         "tag": "Ecommerce",
         "title": "Designing High-Conversion Landing Pages for Dorna Sports",
@@ -791,6 +827,24 @@ PROJECTS = [
     },
     {
         "slug": "roku-tv-app",
+        "prototype": "prototypes/dorna/roku/index.html",
+        "outcome": 'The first MotoGP app for Roku TV',
+        "seo_title": 'Designing a MotoGP App for Roku TV',
+        "seo_desc": 'Designing MotoGP’s TV app for Roku: live races, the archive and a five-button remote, plus how I would redesign it today.',
+        "revisit": {
+            "intro": "The Roku app had to work with five buttons from across a room. Revisited, the same rules lead somewhere simpler: the live race owns the screen when there is one, and nobody has to type with a remote.",
+            "changes": [
+                "A live race takes over the home screen, with the lap count and one focused action: watch.",
+                "Focus is unmistakable — the focused button turns white and glows, readable from a sofa.",
+                "Continue watching shows how much is left, so the archive doesn't feel like homework.",
+                "Signing in uses a code or a QR on your phone instead of an on-screen keyboard.",
+            ],
+            "images": [
+                ("revisit-home", "Home during a live race — the race owns the screen; focus is on Watch live.", "wide"),
+                ("revisit-signin", "Sign in with a code or a QR, no typing with the remote.", "wide"),
+            ],
+            "note": "A personal 2026 revisit of my own work, not what shipped. Built on the original navigation; no new research. Thumbnails are placeholders.",
+        },
         "outcome": "VideoPass brought to living-room TV",
         "cover_img": "assets/img/roku-tv-app/cover.webp",
         "tag": "TV App",
@@ -1064,9 +1118,7 @@ PROCESS_STEPS = [
 # they're simply not published or linked any more.
 _RETIRED = {
     "email-marketing-dorna",    # marketing campaigns, off-target for the role
-    "landing-pages-dorna",      # marketing/acquisition, overlaps payment-renewal
     "desigual-store-locator",   # 2014, too old to represent current practice
-    "roku-tv-app",              # oldest remaining and the only case with no data
 }
 
 # Deliberate order: design-system work first, then SaaS depth, then the rest.
@@ -1079,7 +1131,9 @@ _ORDER = [
     "familyhub",                # end-to-end ownership, design + build
     "saas-supply-chain",        # SaaS product depth, 40%
     "partner-portals",          # B2B/B2C at scale, 15%
-    "payment-renewal",          # measured retention work, 17%
+    "payment-renewal",          # measured retention work, 17% — with 2026 revisit
+    "landing-pages-dorna",      # back with a 2026 revisit
+    "roku-tv-app",              # back with a 2026 revisit
     "saas-process-modeling",    # AI-assisted product design
     "desigual-product-card",    # e-commerce conversion, 23%
 ]

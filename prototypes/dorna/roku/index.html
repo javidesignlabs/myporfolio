@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VideoPass for Roku — 2026 revisit prototype · Javier de la Cruz</title>
+<meta name="description" content="Working prototype of a 2026 revisit of the VideoPass Roku TV app: sign in with a code, a home screen where the live race comes first, and navigation with five buttons.">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'self'; form-action 'none'; object-src 'none'">
+<link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="roku.css">
+<script src="roku.js" defer></script>
+</head>
+<body>
+<header class="pbar"><a href="../../../projects/roku-tv-app.html">← Case study</a><span class="grow"></span><span class="mono">2026 revisit · not what shipped · use your arrow keys</span></header>
+<main class="room">
+  <div class="tv-wrap" id="tvwrap">
+    <div class="tv" id="tv" role="application" aria-roledescription="TV app" aria-label="VideoPass on Roku — use arrow keys, Enter and Backspace"></div>
+  </div>
+  <aside class="remote" aria-label="Remote control">
+    <span class="mono">Remote</span>
+    <div class="dpad">
+      <button type="button" class="k up" data-key="ArrowUp" aria-label="Up">▲</button>
+      <button type="button" class="k left" data-key="ArrowLeft" aria-label="Left">◀</button>
+      <button type="button" class="k ok" data-key="Enter" aria-label="OK">OK</button>
+      <button type="button" class="k right" data-key="ArrowRight" aria-label="Right">▶</button>
+      <button type="button" class="k down" data-key="ArrowDown" aria-label="Down">▼</button>
+    </div>
+    <button type="button" class="k back" data-key="Backspace">↩ Back</button>
+    <p class="hint">Or use your keyboard: arrows, Enter, Backspace. Five buttons is all a TV gets.</p>
+  </aside>
+</main>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+</body>
+</html>

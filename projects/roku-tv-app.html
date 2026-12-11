@@ -2,12 +2,195 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Moved — javidesignlabs</title>
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://javierdelacruz.com/projects.html">
-<meta http-equiv="refresh" content="0; url=../projects.html">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Designing a MotoGP App for Roku TV — Javier de la Cruz</title>
+<meta name="description" content="Designing MotoGP’s TV app for Roku: live races, the archive and a five-button remote, plus how I would redesign it today.">
+<link rel="canonical" href="https://javierdelacruz.com/projects/roku-tv-app.html">
+<meta name="clarity-id" content="xja19yd80b">
+<meta name="robots" content="index, follow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.clarity.ms https://scripts.clarity.ms; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.clarity.ms; connect-src 'self' https://*.clarity.ms; base-uri 'self'; form-action 'none'; object-src 'none'">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Designing a MotoGP App for Roku TV — Javier de la Cruz">
+<meta property="og:description" content="Designing MotoGP’s TV app for Roku: live races, the archive and a five-button remote, plus how I would redesign it today.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://javierdelacruz.com/projects/roku-tv-app.html">
+<meta property="og:image" content="https://javierdelacruz.com/assets/img/og/roku-tv-app.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Designing a MotoGP App for Roku TV — Javier de la Cruz">
+<meta property="og:site_name" content="Javier de la Cruz">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://javierdelacruz.com/assets/img/og/roku-tv-app.png">
+<link rel="preload" href="../assets/fonts/syne-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css?v=046e1088">
+<script src="../assets/js/theme.js?v=e9cb7e93"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Designing the Dorna Sports TV App for Roku", "description": "Enhancing the Viewing Experience for MotoGP Fans", "url": "https://javierdelacruz.com/projects/roku-tv-app.html", "image": "https://javierdelacruz.com/assets/img/roku-tv-app/cover.webp", "author": {"@type": "Person", "name": "Javier de la Cruz", "url": "https://javierdelacruz.com/"}, "about": "TV App"}</script>
 </head>
-<body style="background:#0B0B09;color:#EFEDE3;font-family:system-ui,sans-serif;padding:3rem">
-<p>This case study has been retired. <a href="../projects.html" style="color:#C8FF4D">See the current work →</a></p>
+<body id="top">
+  <header class="site-header">
+    <div class="container" data-glass data-glass-bezel="16" data-glass-scale="30">
+      <a href="../index.html" class="brand"><i></i>javidesignlabs</a>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="../projects.html">Projects</a>
+        <a href="../system.html">System</a>
+        <a href="../about.html">About & Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" data-theme-toggle data-glass data-glass-bezel="12" data-glass-scale="22" data-glass-split aria-label="Switch between dark and light theme"><i></i></button>
+        <a href="https://cal.com/jdlct81" target="_blank" rel="noopener" class="btn"><span>Let's talk</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12 12 2M12 2H4M12 2v8"/></svg></a>
+      </div>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+    </div>
+  </header>
+  <nav class="mobile-nav" aria-label="Mobile">
+      <a href="../index.html"><span>Home</span><span class="mono">00</span></a>
+      <a href="../projects.html"><span>Projects</span><span class="mono">01</span></a>
+      <a href="../system.html"><span>System</span><span class="mono">02</span></a>
+      <a href="../about.html"><span>About & Contact</span><span class="mono">03</span></a>
+      <a href="https://cal.com/jdlct81" target="_blank" rel="noopener"><span>Let's talk</span><span class="mono">↗</span></a>
+      <a href="../about.html" class="js-mail" data-u="hello" data-d="javierdelacruz.com"><span>Say hello</span><span class="mono">→</span></a>
+  </nav>
+  <a class="fab-call" data-glass data-glass-bezel="14" data-glass-scale="26" href="https://cal.com/jdlct81" target="_blank" rel="noopener">Let's talk <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12 12 2M12 2H4M12 2v8"/></svg></a>
+<main>
+
+  <section class="page-hero" style="padding-bottom:0;">
+    <div class="container">
+      <span class="mono">2016–21 · TV App · Dorna Sports</span>
+      <h1 class="t-giant">Designing the Dorna Sports TV App for Roku</h1>
+      <p class="lede" data-reveal>Enhancing the Viewing Experience for MotoGP Fans</p>
+      <div class="proj-cover" data-reveal>
+        <img src="../assets/img/roku-tv-app/cover.webp" alt="Designing the Dorna Sports TV App for Roku">
+      </div>
+      <div class="glance" data-reveal>
+        <div><span class="mono">The goal</span><p>Design and develop a Roku TV app with an intuitive interface that provides seamless access to live races, on-demand content, and personalized features.</p></div>
+        <div><span class="mono">My part</span><p>Lead designer — TV app for Roku</p></div>
+        <div><span class="mono">What came out</span><ul><li>No funnel data on this one</li><li>Positive user feedback</li><li>Enhanced digital presence</li></ul></div>
+      </div>
+      
+    </div>
+  </section>
+
+  <section>
+    <div class="container proj-body">
+      <aside class="proj-rail">
+        <div class="rail-field"><span class="mono">My role</span><span>Lead designer — TV app for Roku</span></div>
+        <div class="rail-field"><span class="mono">Category</span><span>TV App</span></div>
+        <div class="rail-field"><span class="mono">Company</span><span>Dorna Sports</span></div>
+        <div class="rail-field"><span class="mono">Timeline</span><span>2016–21</span></div>
+        <a href="https://www.motogp.com" target="_blank" rel="noopener" class="btn"><span>Visit website</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12 12 2M12 2H4M12 2v8"/></svg></a><a href="../prototypes/dorna/roku/index.html" class="btn"><span>Open the 2026 prototype</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12 12 2M12 2H4M12 2v8"/></svg></a>
+      </aside>
+      <div class="proj-content">
+        <div class="pblock" data-reveal>
+          <span class="mono">Overview</span>
+          <p>I led the design of the Dorna Sports TV App for Roku, aiming to deliver an immersive and user-friendly experience for MotoGP enthusiasts.</p>
+<p>This project involved comprehensive UX research, user experience design, and UI design to meet the diverse needs of a global audience.</p>
+        </div>
+        <div class="pblock authorship" data-reveal><span class="mono">What was mine</span><p>I owned the UX research, personas and the full interface for the TV platform. The Roku build was done by the development team; I reviewed it against the designs.</p></div>
+        
+        
+        <div class="pblock" data-reveal>
+          <span class="mono">Context</span>
+          <p>Dorna Sports aimed to expand its digital presence by offering a dedicated TV app on the Roku platform. The goal was to provide fans with seamless access to live races, on-demand content, and exclusive features.</p>
+        </div>
+        <div class="pblock" data-reveal>
+          <span class="mono">Problem</span>
+          <ul><li>MotoGP fans on Roku had no app at all — the only route to a race was a browser on another device.</li>
+<li>Three kinds of content had to share one home: a race happening right now, an archive going back years, and extras. They compete for the same space and only one of them is urgent.</li>
+<li>A TV is driven with five buttons from across a room. Patterns that work with a cursor — hover, dense menus, small targets — are unusable there.</li>
+<li>A global audience meant someone always lands mid-season, mid-weekend, in the wrong timezone.</li></ul>
+        </div>
+        <div class="pblock" data-reveal>
+          <span class="mono">Objective</span>
+          <p>Design and develop a Roku TV app with an intuitive interface that provides seamless access to live races, on-demand content, and personalized features.</p>
+        </div>
+        
+        <div class="pblock" data-reveal>
+          <span class="mono">Responsibilities</span>
+          <ul><li>Conduct UX research to understand user preferences and industry standards.</li>
+<li>Develop user personas to guide the design process.</li>
+<li>Design a clean and intuitive interface with personalized content and seamless navigation.</li>
+<li>Ensure high-quality streaming for an immersive viewing experience.</li></ul>
+        </div>
+        <div class="pblock" data-reveal>
+          <span class="mono">Research</span>
+          <p><b>User interviews.</b> Conducted to understand fan preferences and pain points.</p>
+<p><b>Competitive analysis.</b> Performed to identify industry standards and best practices.</p>
+<p><b>User personas.</b> Developed to represent key user groups and guide design decisions.</p>
+        </div>
+        <div class="pblock" data-reveal>
+          <span class="mono">Design &amp; implementation</span>
+          <p><b>Design.</b> Created a clean and intuitive interface that allowed users to easily navigate through live events, past races, and exclusive content, designed personalized content features, enabling users to customize their viewing experience by selecting favorite riders and teams and receiving tailored content recommendations, developed a user-friendly menu structure for quick access to various content categories and settings, and ensured high-quality streaming by optimizing video playback for a smooth and immersive viewing experience.</p>
+<p><b>Implementation.</b> Collaborated with development teams to build and launch the Roku TV app, and conducted usability testing to validate the design and gather feedback for improvements.</p>
+        </div>
+        <div class="pblock revisit"><span class="mono">Revisited in 2026</span><h2 class="t-sect">How I’d design it <span class="outline">today</span></h2><p>The Roku app had to work with five buttons from across a room. Revisited, the same rules lead somewhere simpler: the live race owns the screen when there is one, and nobody has to type with a remote.</p><ul class="revisit-list"><li>A live race takes over the home screen, with the lap count and one focused action: watch.</li><li>Focus is unmistakable — the focused button turns white and glows, readable from a sofa.</li><li>Continue watching shows how much is left, so the archive doesn't feel like homework.</li><li>Signing in uses a code or a QR on your phone instead of an on-screen keyboard.</li></ul><a href="../prototypes/dorna/roku/index.html" class="btn revisit-btn"><span>Try the 2026 prototype</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12 12 2M12 2H4M12 2v8"/></svg></a><div class="revisit-shots"><div class="shot-grid wide"><figure class="shot" data-reveal><img src="../assets/img/roku-tv-app/revisit-home.webp" alt="Home during a live race" loading="lazy"><figcaption>Home during a live race — the race owns the screen; focus is on Watch live.</figcaption></figure><figure class="shot" data-reveal><img src="../assets/img/roku-tv-app/revisit-signin.webp" alt="Sign in with a code or a QR, no typing with the remote." loading="lazy"><figcaption>Sign in with a code or a QR, no typing with the remote.</figcaption></figure></div></div><p class="revisit-note">A personal 2026 revisit of my own work, not what shipped. Built on the original navigation; no new research. Thumbnails are placeholders.</p></div>
+        <div class="pblock" data-reveal>
+          <span class="mono">Impact</span>
+          <div class="impact-grid">
+<div class="impact-cell" data-reveal><b>No funnel data on this one</b><p>Unlike the renewal work, I never got access to the platform analytics — so what follows is qualitative, and I'd rather say that than dress it up.</p></div>
+<div class="impact-cell" data-reveal><b>Positive user feedback</b><p>The app was received well for its navigation and how quickly you could get to a race — reported through the support channel, not measured.</p></div>
+<div class="impact-cell" data-reveal><b>Enhanced digital presence</b><p>The app expanded Dorna Sports' digital offerings, providing fans with a dedicated platform to engage with MotoGP content.</p></div>
+<div class="impact-cell" data-reveal><b>A shorter path to the race</b><p>Favourite riders and teams turned the common case — "is my rider on?" — into one click from the home screen.</p></div>
+          </div>
+        </div>
+        
+        <div class="pblock" data-reveal>
+          <span class="mono">Key learnings</span>
+          <ul><li>Designing for a remote control strips a design back to essentials. With five buttons and no pointer, every extra level of navigation is felt immediately — it taught me more about hierarchy than any desktop project had.</li>
+<li>"What is on now" has to win the screen. The archive is bigger and more impressive, and almost nobody opens the app for it.</li>
+<li>Letting fans pick riders and teams was less about personalisation as a feature and more about shortening the path: a favourite turns a browse into a single click.</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="next-proj" style="padding-bottom:0;">
+    <div class="container">
+      <a href="../projects/saas-process-modeling.html">
+        <span class="mono">Next case study →</span>
+        <h2 class="t-sect">SaaS Process Modeling: Transforming ideas into technical specifications</h2>
+      </a>
+    </div>
+  </section>
+
+</main>
+  <footer class="site-footer">
+    <span class="big-bg-word" aria-hidden="true">CASE</span>
+    <div class="container footer-cta fit-bound">
+      <span class="mono">Always connected — Las Palmas ↔ Madrid</span>
+      <h2 class="t-hero"><a href="../about.html" class="js-mail" data-u="hello" data-d="javierdelacruz.com"><span class="fit" data-max="200">Let's work</span><br><span class="fit outline" data-max="200">together</span></a></h2>
+      <a class="footer-email js-mail" href="../about.html" data-u="hello" data-d="javierdelacruz.com" data-show>hello at javierdelacruz.com</a>
+    </div>
+    <div class="container footer-meta">
+      <div class="footer-person">
+        <img src="../assets/img/profile/footer.webp" alt="Javier de la Cruz" width="132" height="162" loading="lazy">
+        <div>
+          <b>Javier de la C.</b>
+          <small>Senior Product Designer</small>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/jdelacruztel/?locale=en_US" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://x.com/bynneh" target="_blank" rel="noopener">X</a>
+        <a href="https://cal.com/jdlct81" target="_blank" rel="noopener">Let's talk</a>
+        <a href="https://www.dropbox.com/scl/fi/cnsw0qy0hy00ilttjgrl9/Resume_2025.pdf?rlkey=vtqt9nx7dcgjkg0xly9ipgd5j&st=5209p04e&dl=0" target="_blank" rel="noopener">Resume</a>
+      </div>
+      <a href="#top" class="to-top">Back to top ↑</a>
+    </div>
+    <div class="container footer-meta" style="border-top:none;padding-top:0;">
+      <span class="mono">© <span id="year"></span> Javi de la Cruz — javidesignlabs</span>
+      <a class="mono" href="../privacy.html" style="color:var(--smoke);">Privacy</a>
+    </div>
+  </footer>
+  <div class="consent" id="consent" data-glass data-glass-bezel="20" data-glass-scale="30" role="dialog" aria-label="Cookie consent" hidden>
+    <p>I use <b>Microsoft Clarity</b> (heatmaps &amp; session recordings) to understand how this site is used. It sets cookies only if you accept. <a href="../privacy.html">Privacy</a></p>
+    <div class="consent-actions">
+      <button class="btn" data-consent="granted"><span>Accept</span></button>
+      <button class="btn btn--ghost" data-consent="denied"><span>Decline</span></button>
+    </div>
+  </div>
+<script src="../assets/js/main.js?v=84041b82"></script>
+<script src="../assets/js/glass.js?v=0451499e"></script>
 </body>
 </html>

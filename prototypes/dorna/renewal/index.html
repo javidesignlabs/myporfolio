@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VideoPass renewal — 2026 revisit prototype · Javier de la Cruz</title>
+<meta name="description" content="Interactive prototype of a 2026 revisit of the VideoPass renewal flow: change plan, undo, payment failure and turning off auto-renewal.">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'self'; form-action 'none'; object-src 'none'">
+<link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="renewal.css">
+<script src="renewal.js" defer></script>
+</head>
+<body>
+<header class="pbar"><a href="../../../projects/payment-renewal.html">← Case study</a><span class="grow"></span><span class="mono">2026 revisit · not what shipped · illustrative data</span></header>
+<main class="stage">
+  <section class="side">
+    <span class="mono" style="color:var(--dr-action-accent)">Prototype · Revisited in 2026</span>
+    <h1>The renewal, as a separate and visible thing</h1>
+    <p>Change the plan for next season, undo it, turn renewal off and back on. Then make the renewal payment fail and see what the account does about it.</p>
+    <div class="controls">
+      <span class="mono">Try a scenario</span>
+      <button type="button" class="ctl" data-act="fail">Renewal day: the card is declined</button>
+      <button type="button" class="ctl" data-act="reset">Reset the demo</button>
+    </div>
+    <ul class="log" id="log" aria-live="polite"></ul>
+  </section>
+  <section class="phone" aria-label="VideoPass account, phone">
+    <div class="status"><b>9:41</b></div>
+    <div class="screen" id="screen"></div>
+  </section>
+</main>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+</body>
+</html>

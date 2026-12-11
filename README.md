@@ -267,3 +267,19 @@ v20 was built from a copy that predated three commits of 12/11/2026. Restored he
 
 - Hero card: "Let's talk". Footer: "Always connected — Las Palmas ↔ Madrid". About photo keeps "● Available" (reads as online status).
 - "Book a call" labels read "Let's talk" (same Cal.com link).
+
+## v33 — 2026 revisits of the Dorna work
+
+- Payment renewal, VideoPass landings and the Roku TV app each get a "Revisited in 2026" block after the original: what changed, the redesigned screens and a note that it's a personal revisit, not what shipped.
+- Landings and Roku are back in the projects list (they were retired for being thin; the revisit gives them substance). New `revisit` field in data.py; screens in `assets/img/<slug>/revisit-*.webp`.
+- Figma source: "Dorna revisits — 2026" in Javi's personal team (tokens, text styles, 5 mobile renewal screens, a desktop landing, two Roku TV screens). No Dorna logos or race photography used.
+
+## v34 — Dorna 2026 prototypes
+
+Three clickable demos for the "Revisited in 2026" blocks, linked from each case (rail button + "Try the 2026 prototype"):
+
+- `prototypes/dorna/renewal/` — mobile renewal flow: switch plans, undo, turn auto-renew off/on, simulated failed payment and card update.
+- `prototypes/dorna/landing/` — responsive VideoPass landing: weekend schedule in the visitor's time zone, countdown, plan drawer, FAQ, sticky mobile CTA.
+- `prototypes/dorna/roku/` — 10-foot TV UI driven by arrow keys / on-screen remote: code sign-in, home rows, live player with camera picker.
+
+All data is illustrative; no Dorna logos or race photography. Fonts (Barlow, Barlow Condensed, JetBrains Mono, OFL) are self-hosted under `prototypes/dorna/fonts/`.

@@ -451,8 +451,26 @@ def build_project(p, next_p):
             f'<figure class="shot" data-reveal><img src="{root}assets/img/{gdir}/{k}.webp" alt="{cap.split(" — ")[0]}" loading="lazy" width="390" height="844"><figcaption>{cap}</figcaption></figure>'
             for k, cap in p["app_gallery"])
         gallery += f'<div class="pblock"><span class="mono">The clinic app</span><div class="shot-grid app">{app_shots}</div></div>'
+    # Older cases can carry a 2026 revisit: the same problem redesigned today,
+    # always shown after the original and labelled as a revisit, never as what shipped.
+    if p.get("revisit"):
+        rv = p["revisit"]; gdir = p.get("gallery_dir", p["slug"])
+        def _shot(k, cap, phone):
+            dims = ' width="390" height="844"' if phone else ''
+            return f'<figure class="shot" data-reveal><img src="{root}assets/img/{gdir}/{k}.webp" alt="{cap.split(" — ")[0]}" loading="lazy"{dims}><figcaption>{cap}</figcaption></figure>'
+        phones = [x for x in rv["images"] if x[2] == "phone"]; wides = [x for x in rv["images"] if x[2] != "phone"]
+        inner = ""
+        if wides: inner += '<div class="shot-grid wide">' + "".join(_shot(k, c, False) for k, c, _ in wides) + '</div>'
+        if phones: inner += '<div class="shot-grid app">' + "".join(_shot(k, c, True) for k, c, _ in phones) + '</div>'
+        notes = "".join(f"<li>{n}</li>" for n in rv.get("changes", []))
+        gallery += (f'<div class="pblock revisit"><span class="mono">Revisited in 2026</span>'
+                    f'<h2 class="t-sect">How I’d design it <span class="outline">today</span></h2>'
+                    f'<p>{rv["intro"]}</p>' + (f'<ul class="revisit-list">{notes}</ul>' if notes else '') +
+                    (f'<a href="{root}{p["prototype"]}" class="btn revisit-btn"><span>Try the 2026 prototype</span>{ARROW}</a>' if p.get("prototype") else '') +
+                    f'<div class="revisit-shots">{inner}</div>'
+                    f'<p class="revisit-note">{rv.get("note", "A personal revisit, not what shipped. Built on the original flows; no new research.")}</p></div>')
     proto_cta = ""
-    if p.get("prototype"):
+    if p.get("prototype") and p.get("prototype_note"):
         proto_cta = (f'<div class="pblock proto-cta" data-reveal><span class="mono">Try it</span>'
                      f'<p>{p["prototype_note"]}</p>'
                      f'<a href="{root}{p["prototype"]}" class="btn"><span>Open the working prototype</span>{ARROW}</a></div>')
@@ -495,7 +513,7 @@ def build_project(p, next_p):
     if p["website"]:
         website_btn = f'<a href="{p["website"]}" target="_blank" rel="noopener" class="btn"><span>Visit website</span>{ARROW}</a>'
     if p.get("prototype"):
-        website_btn += f'<a href="{root}{p["prototype"]}" class="btn"><span>Open prototype</span>{ARROW}</a>'
+        website_btn += f'<a href="{root}{p["prototype"]}" class="btn"><span>{"Open the 2026 prototype" if p.get("revisit") else "Open prototype"}</span>{ARROW}</a>'
 
     body = f'''
   <section class="page-hero" style="padding-bottom:0;">

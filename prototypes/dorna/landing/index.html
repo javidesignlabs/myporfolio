@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WorldSBK VideoPass landing — 2026 revisit prototype · Javier de la Cruz</title>
+<meta name="description" content="Working prototype of a 2026 revisit of the WorldSBK VideoPass subscription landing: plans, what's included, the next round in your local time and the questions people ask before paying.">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'self'; form-action 'none'; object-src 'none'">
+<link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="landing.css">
+<script src="landing.js" defer></script>
+</head>
+<body>
+<header class="pbar"><a href="../../../projects/landing-pages-dorna.html">← Case study</a><span class="grow"></span><span class="mono">2026 revisit · not what shipped · no real payments</span></header>
+
+<nav class="nav wrap" aria-label="VideoPass">
+  <span class="wordmark">WORLDSBK <b>VIDEOPASS</b></span>
+  <span class="grow"></span>
+  <a href="#faq" class="navlink">Questions</a>
+  <button type="button" class="navlink" data-act="signin">Already subscribed? Sign in</button>
+</nav>
+
+<main>
+  <section class="hero wrap">
+    <div class="lines" aria-hidden="true"></div>
+    <span class="chip">2026 season · 12 rounds · 3 classes</span>
+    <h1>Every session.<br>Every lap. Live.</h1>
+    <p class="lead">Every practice, Superpole and race of the WorldSBK season, live and on demand in HD — on any screen you own.</p>
+    <p class="countdown" id="countdown" aria-live="polite"></p>
+  </section>
+
+  <section class="wrap" aria-labelledby="plans-h">
+    <h2 id="plans-h" class="sr">Plans</h2>
+    <div class="plans" id="plans"></div>
+    <p class="fine">Prices include VAT. Season and monthly plans renew automatically — you can change or cancel from your account before each renewal.</p>
+  </section>
+
+  <section class="wrap block" aria-labelledby="inc-h">
+    <h2 id="inc-h">What’s included</h2>
+    <div class="features" id="features"></div>
+  </section>
+
+  <section class="wrap block weekend" aria-labelledby="wk-h">
+    <div class="wk-left">
+      <span class="chip muted">Next round</span>
+      <h2 id="wk-h">Round 4 · This weekend</h2>
+      <p class="muted">Everything is live, then on demand straight after.</p>
+      <div class="seg" role="group" aria-label="Show times in">
+        <button type="button" data-act="tz" data-v="local" aria-pressed="true">My time</button>
+        <button type="button" data-act="tz" data-v="track" aria-pressed="false">Track time</button>
+      </div>
+      <p class="tzname mono" id="tzname"></p>
+    </div>
+    <div class="schedule" id="schedule"></div>
+  </section>
+
+  <section class="wrap block" id="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">Before you subscribe</h2>
+    <div class="faq" id="faqlist"></div>
+  </section>
+
+  <section class="final">
+    <div class="wrap final-in">
+      <h2 id="final-h">The 2026 season starts 27 Feb.</h2>
+      <button type="button" class="btn btn-primary" data-act="plan" data-v="season">Get the full season · €69.90</button>
+    </div>
+  </section>
+</main>
+
+<div class="sticky" id="sticky"><span><b>Full season</b> · €69.90</span><button type="button" class="btn btn-primary" data-act="plan" data-v="season">Get it</button></div>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dr-h" hidden></aside>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+</body>
+</html>
