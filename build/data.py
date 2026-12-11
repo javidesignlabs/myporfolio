@@ -199,8 +199,8 @@ PROJECTS = [
         "tag": "Concept · B2B portal + app",
         "title": "Vetlane: A Supplies Portal for Veterinary Clinics, and the App That Goes With It",
         "subtitle": "A self-initiated concept: one design system for a multi-market B2B portal and a companion app for the clinic team",
-        "role": "Concept, direction and every design decision; built with AI under my direction",
-        "authorship": "This is a concept I set myself, not client work, and everything in it is fictional — the company, the clinic, the people, the products and the market rules. I chose the problem, the scope and every decision written below. The Figma library, the screens and the working prototype were produced with AI (Claude) as a pair, under my direction and review: I set the structure, rejected and redid what was wrong, and checked every screen.",
+        "role": "Concept, brief and review — built with AI",
+        "authorship": "This is a concept I set myself, not client work, and everything in it is fictional — the company, the clinic, the people, the products and the market rules. The brief was mine. Most of my recent work is under NDA, so I wanted a project I could show, built from scratch and not derived from any client. I chose the domain, asked for the parts that show real B2B craft — selects, dropdowns, every kind of field and complex tables — and pushed for a second surface: an app for the clinic team, connected to the portal. The Figma library, the screens and the working prototype were produced with AI (Claude) from that brief, and I reviewed the result.",
         "nda": "Most of my recent work is under NDA, so I can't show it. Vetlane exists so there is something I can show: it is built from scratch, it is not derived from any client's product, and none of its names, screens or rules come from real work. The market rules are illustrative only — not real regulation.",
         "category": "B2B portal · Mobile app · Design system",
         "company": "Self-initiated concept",
@@ -219,10 +219,10 @@ PROJECTS = [
         ],
         "objective": "Design one system that serves both surfaces — a dense, multi-market portal and a fast, one-handed app — so the two share components, tokens and data, and what happens on one shows up on the other.",
         "responsibilities": [
-            "Framing the problem, the two users and the scope.",
-            "Token architecture and the component library in Figma.",
-            "Portal and app screens, and the flows between them.",
-            "A coded prototype using the same tokens, to test the connected flows for real.",
+            "Me: the brief — domain, scope, the components it had to show, and the connected app.",
+            "Me: the constraints that keep it publishable, and reviewing the result.",
+            "AI (Claude), from that brief: token architecture and the component library in Figma.",
+            "AI (Claude), from that brief: the portal and app screens, and the coded prototype.",
         ],
         "research": [
             ("What this is based on", "No research was done for Vetlane, and I won't pretend otherwise. The problems come from patterns I've seen repeatedly in B2B ordering portals — reorders, market-specific checkout rules, claims — moved to a domain with no connection to any client of mine. A real version would start by watching a practice manager reorder and a nurse receive a delivery."),
@@ -245,7 +245,7 @@ PROJECTS = [
         "learnings": [
             "A concept still needs constraints; giving it real-world friction (markets, cold chain) is what made the decisions worth writing down.",
             "Density belongs in the token system. Treating it as a mode kept one table instead of two.",
-            "Designing the second surface showed what the first one was missing: the app exists because the evidence for a claim is captured at the door.",
+            "Adding a second surface showed what the first one was missing: the app exists because the evidence for a claim is captured at the door.",
             "Building with AI is fast, and the speed makes review the real job: deciding what's wrong, saying why, and redoing it.",
         ],
     },
@@ -268,8 +268,8 @@ PROJECTS = [
         "tag": "Concept · Ops tool",
         "title": "Velomend: Routing Repair Jobs With Rules People Can Read",
         "subtitle": "A self-initiated concept: an operations tool that decides which workshop fixes each broken e-bike and e-scooter in a shared fleet",
-        "role": "Concept, direction and every design decision; built with AI under my direction",
-        "authorship": "This is a concept I set myself, not client work, and everything in it is fictional — the operator, the workshops, the cities' data and the numbers. The problem is one I've worked on before in a different industry; the product, the screens and the system here were designed from scratch. I chose the scope and every decision written below. The Figma library, the screens and the working prototype were produced with AI (Claude) as a pair, under my direction and review.",
+        "role": "Concept, brief and review — built with AI",
+        "authorship": "This is a concept I set myself, not client work, and everything in it is fictional — the operator, the workshops, the cities' data and the numbers. The problem comes from my own experience: I've designed tools that route repair work before, in a different industry, and I can't show that work. So I set up this concept to show the same kind of thinking without any of the original — a new domain, a new product, new screens — and decided what had to stay out to keep it publishable. The Figma library, the screens and the working prototype were produced with AI (Claude) from that brief, and I reviewed the result.",
         "nda": "Most of my recent work is under NDA, so I can't show it. Velomend exists so there is something I can show about designing rules engines and data-heavy admin tools. None of its names, screens or data come from real work.",
         "category": "Ops tool · Rules engine · Design system",
         "company": "Self-initiated concept",
@@ -289,10 +289,10 @@ PROJECTS = [
         ],
         "objective": "Make routing rules something an ops lead can read, predict and repair on their own: rules as sentences, order made visible, effects shown before saving, and every job traceable to the rule that routed it.",
         "responsibilities": [
-            "Framing the problem and the operator's day.",
-            "Token architecture and the component library in Figma.",
-            "The rules, builder, import and jobs screens.",
-            "A coded prototype with a working rules engine, to test the interactions for real.",
+            "Me: the problem, from my own experience, and the decision to rebuild it as a new concept.",
+            "Me: what had to stay out to keep it publishable, and reviewing the result.",
+            "AI (Claude), from that brief: token architecture and the component library in Figma.",
+            "AI (Claude), from that brief: the rules, builder, import and jobs screens, and the coded prototype with a working rules engine.",
         ],
         "research": [
             ("What this is based on", "No research was done for Velomend. The problems are ones I've seen in operations tooling, moved to a domain with no connection to past clients. A real version would start by sitting with the person who owns the routing and watching them debug a misrouted job."),
@@ -1013,14 +1013,35 @@ CAREER = [
 # Who wrote each recommendation, in the same order as FEEDBACK. They are public
 # on LinkedIn, but a name only goes here once Javi has confirmed it — never guess.
 # Fill a slot with {"name": "...", "role": "..."}; None shows "LinkedIn recommendation".
-FEEDBACK_AUTHORS = [None, None, None]
+# Roles describe the relationship as LinkedIn states it, not the person's current headline.
+FEEDBACK_AUTHORS = [
+    {"name": "Diogo Melo", "role": "Managed Javier directly at Bolttech"},
+    {"name": "Anna Witteveen", "role": "Product Manager · Managed Javier directly at i-surance (later Bolttech)"},
+    {"name": "Ana Martín Domínguez", "role": "UX-UI Designer · Same team at Inari · Translated from Spanish"},
+    {"name": "Sergio de Candelario Delgado", "role": "Senior Backend Engineer · Same team at Bolttech"},
+]
 
 FEEDBACK = [
-    # Quoted verbatim from the original recommendations — do not paraphrase,
-    # shorten, or "improve" these. They are other people's words.
-    "Javier and I worked together at Inari for 9 months, collaborating on shared design system issues. He's an experienced designer with great ideas and deep Figma expertise. His friendliness, adaptability, and positive attitude make him a pleasure to work with.",
-    "Javier is a reliable, creative designer who delivers user-centered experiences that drive business goals. A proactive team player, he collaborates seamlessly with teams and takes on challenges with enthusiasm.",
-    "Javi is an exceptional teammate with remarkable Figma skills and expertise in creating mockups. His coordination with front-end teams is outstanding, and his dedication and teamwork make him an invaluable asset to any team.",
+    # Other people's words, taken from the LinkedIn recommendations Javi pasted in 11/2026.
+    # Do not paraphrase or "improve" them. Two honest exceptions, both labelled on the page:
+    #  - Diogo's is an excerpt of whole sentences; "[…]" marks what was left out.
+    #  - Ana wrote hers in Spanish; this is a close translation, and her role line says so.
+    # The home shows these four (two managers, a design-system peer, an engineer) in a 2x2
+    # grid. To swap one in from FEEDBACK_RESERVE, replace the text and its author together.
+    "I had the privilege of working with Javier during the merger between i-surance and bolttech, and I can confidently say he is a fantastic colleague. […] After joining the bolttech design team, Javier seamlessly became part of the daily activities within the EU squad. He adapted quickly, contributing with insight, creativity, and a strong work ethic. He consistently met his goals, always demonstrating his passion for design and delivering value to the team.",
+    "Javier is a designer who isn’t afraid to take on big challenges. He’s reliable, capable, creative and always keen to generate a consistent and delightful user experience. He’s happy to take ownership, collaborating with product management and engineering to plan and deliver user experiences that deliver value, helping drive business objectives and establishing and improving user metrics. He’s a great team player and fun to work with!",
+    "Javier and I worked at Inari for 9 months and, although we weren't on the same project, we shared common topics around our design system. Throughout that time we always collaborated smoothly and very pleasantly. Javier has very good ideas, is a highly experienced designer and knows Figma in depth. I would also like to highlight his friendliness, adaptability and positive attitude. It's a pleasure to have someone like that on the team.",
+    "I've had the pleasure of collaborating with Javi, an exceptional colleague with remarkable skills. He's skilled in Figma and creating mockups, and his ability to coordinate with the front-end team is unparalleled. He's dedicated and team-oriented, and his work ethic has propelled us to incredible heights. Javi is an invaluable asset to any team.",
+]
+
+# Recommendations kept verbatim but not shown on the site. Not rendered anywhere.
+FEEDBACK_RESERVE = [
+    {"name": "Marta Jurado", "relation": "Senior to Javier, not his direct manager (04/2024)",
+     "text": "Based on my interaction with Javier, I can confidently recommend him for any role requiring collaboration and teamwork. He's really easy to work with and highly collaborative, fitting into team dynamics while also capable of working independently when needed.\n\nOne of Javier's qualities is his proactive approach to problem-solving. He's always striving to improve processes and suggests innovative solutions to challenges. Additionally, his ability to quickly grasp business rules and operate autonomously is remarkable, showing that he doesn't require constant supervision."},
+    {"name": "Xesca Alabart", "relation": "Managed Javier directly (04/2019)",
+     "text": "Javier loves to design. If you give him time he for sure will surprise you with neat design for your web or advertisement. Was a pleasure to work with him."},
+    {"name": "Maria Rovira Cisa", "relation": "Same team (04/2015) — original in Spanish",
+     "text": "Javi es un gran team player. Trabajar con él es siempre sinónimo de buen ambiente y entendimiento. Es un diseñador altamente imaginativo y gran retocador de imágenes, rápido en el aporte de ideas, siempre está al tanto de las últimas tecnologías del sector, y nunca se cansa de aprender y reciclarse. Tenerle en el equipo es gratificante."},
 ]
 
 PROCESS_STEPS = [

@@ -167,7 +167,7 @@ def build_home():
           <span class="mono">Las Palmas ↔ Madrid · Since 2011</span>
         </div>
         <div class="hero-card" data-glass data-glass-bezel="14" data-glass-scale="26">
-          <img src="{PROFILE['avatar_hero']}" alt="Javier de la Cruz">
+          <img src="{root}{PROFILE['avatar_hero']}" alt="Javier de la Cruz" width="204" height="156">
           <div>
             <b>Javier de la Cruz</b>
             <small>Open to collaborate</small>
@@ -337,7 +337,7 @@ def build_about():
   <section>
     <div class="container about-grid">
       <div class="about-photo" data-reveal>
-        <img src="{PROFILE['avatar_about']}" alt="Javier de la Cruz">
+        <img src="{root}{PROFILE['avatar_about']}" alt="Javier de la Cruz" width="432" height="430">
         <div class="strip">
           <span class="mono">Javier de la Cruz</span>
           <span class="mono"><b>●</b> Available</span>

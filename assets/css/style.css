@@ -137,6 +137,10 @@ body.is-loaded .hero-line > span{ transform:none; }
   *,*::before,*::after{ transition-duration:.001s !important; animation-duration:.001s !important; animation-iteration-count:1 !important; }
   [data-reveal]{ opacity:1; transform:none; }
   .hero-line > span{ transform:none; }
+  /* The rule above gives every property a transition, font-size included.
+     fitAll() sets a size and measures in the same frame, so a transitioning
+     font-size makes it read the old width and size the headline wrong. */
+  .fit, .fit *{ transition:none !important; }
 }
 
 /* ---------- header ---------- */
@@ -462,7 +466,7 @@ section{ padding: clamp(72px, 12vh, 140px) 0; position:relative; }
 /* ---------- testimonials ---------- */
 .quotes{ background:var(--void-2); border-top:1px solid var(--line); }
 .quote-rail{
-  display:grid; grid-template-columns: repeat(3, 1fr);
+  display:grid; grid-template-columns: repeat(2, 1fr);
   gap:1px; background:var(--line);
   border:1px solid var(--line);
 }
@@ -517,7 +521,9 @@ section{ padding: clamp(72px, 12vh, 140px) 0; position:relative; }
 .footer-cta .t-hero a{ display:inline-block; transition: color .3s; }
 .footer-email{
   font-family:var(--font-display); font-weight:700;
-  font-size: clamp(1.2rem, 3.4vw, 2.4rem);
+  /* sized so a long address still fits one line at 320px */
+  font-size: clamp(.9rem, 4.9vw, 2.4rem);
+  max-width:100%; overflow-wrap:anywhere;
   text-transform:none; letter-spacing:-.01em;
   border-bottom:2px solid var(--lime);
   padding-bottom:4px;
@@ -527,7 +533,8 @@ section{ padding: clamp(72px, 12vh, 140px) 0; position:relative; }
 .footer-email:hover{ color:var(--lime); }
 .footer-meta{
   display:flex; justify-content:space-between; align-items:center; gap:24px;
-  padding: 26px 0;
+  /* vertical only: this sits on the same element as .container, whose gutter must survive */
+  padding-top: 26px; padding-bottom: 26px;
   border-top:1px solid var(--line);
   flex-wrap:wrap;
 }
@@ -628,6 +635,10 @@ section{ padding: clamp(72px, 12vh, 140px) 0; position:relative; }
 .about-copy p + p{ margin-top:22px; }
 .about-copy p b{ color:var(--cream); }
 .about-ctas{ display:flex; gap:14px; margin-top:36px; flex-wrap:wrap; }
+/* the email button carries a long address: keep it inside narrow phones */
+.about-ctas .btn{ max-width:100%; }
+.about-ctas .btn span{ min-width:0; overflow-wrap:anywhere; }
+@media (max-width:400px){ .about-ctas .btn{ letter-spacing:.03em; padding-left:16px; padding-right:16px; gap:8px; } }
 
 /* ---------- 404 ---------- */
 .err{ min-height:100svh; display:flex; flex-direction:column; justify-content:center; position:relative; overflow:hidden; }

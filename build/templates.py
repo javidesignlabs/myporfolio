@@ -58,7 +58,7 @@ def footer(root="", bg_word="JAVI"):
     </div>
     <div class="container footer-meta">
       <div class="footer-person">
-        <img src="{root}{PROFILE['avatar_footer']}" alt="Javier de la Cruz">
+        <img src="{root}{PROFILE['avatar_footer']}" alt="Javier de la Cruz" width="132" height="162" loading="lazy">
         <div>
           <b>Javier de la C.</b>
           <small>Senior Product Designer</small>

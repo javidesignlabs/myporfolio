@@ -249,3 +249,11 @@ rehecho con filtros SVG en `assets/js/glass.js` (sin dependencias, sin copiar su
 - SaaS Supply Chain cover replaced by an abstract illustration (cover.svg). The old cover.webp showed an internal login screen: delete it from the repo with `git rm`.
 - Titles end in "Javier de la Cruz"; og:site_name updated. Per-case `seo_title` / `seo_desc` keep titles ≤ 65 and descriptions 110–158 chars.
 - Sitemap carries <lastmod>.
+
+## v29 — Restore work lost in v20
+
+v20 was built from a copy that predated three commits of 12/11/2026. Restored here:
+- Named LinkedIn testimonials (4 on the home, 2x2 grid) and FEEDBACK_RESERVE, verbatim from commit 5b27ddf.
+- Reduced-motion fix for fit-text headlines and the footer gutter fix (940ddac).
+- Email sizing on narrow phones for the footer and About buttons (ce8e14f).
+- Avatar width/height and root-relative paths.
