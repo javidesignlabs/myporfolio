@@ -39,7 +39,7 @@ def header(root="", active=""):
     )
     return f'''  <header class="site-header">
     <div class="container" data-glass data-glass-bezel="16" data-glass-scale="30">
-      <a href="{root}index.html" class="brand"><i></i>javidesignlabs</a>
+      <a href="{root}index.html" class="brand"><i></i>Javier de la Cruz</a>
       <nav class="main-nav" aria-label="Primary">
 {nav_links}
       </nav>
@@ -84,7 +84,7 @@ def footer(root="", bg_word="JAVI"):
       <a href="#top" class="to-top">Back to top ↑</a>
     </div>
     <div class="container footer-meta" style="border-top:none;padding-top:0;">
-      <span class="mono">© <span id="year"></span> Javi de la Cruz — javidesignlabs</span>
+      <span class="mono">© <span id="year"></span> Javier de la Cruz</span>
       <a class="mono" href="{root}privacy.html" style="color:var(--smoke);">Privacy</a>
     </div>
   </footer>'''

@@ -288,3 +288,7 @@ All data is illustrative; no Dorna logos or race photography. Fonts (Barlow, Bar
 
 - Case `saas-process-modeling` now shows four original screens from the 2022–23 Figma file (Story Maker, Applications, Use case builder, Review mode) and a new cover cropped from Review mode.
 - `prototypes/gluecharm/` — clickable rebuild: three questions → generated story, Copilot suggestions that write into the acceptance criteria, per-section regenerate, comments, Markdown download, and a use case flow that can be edited and validated. Scripted AI, no network. Inter and Work Sans self-hosted (OFL).
+
+## v36 — name instead of brand
+
+Header logo, footer, share cards and the redirect page now say "Javier de la Cruz" instead of "javidesignlabs". The name stays on one line down to 320px.

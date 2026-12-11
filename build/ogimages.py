@@ -51,7 +51,7 @@ body{{width:{W}px;height:{H}px;background:#0B0B09;color:#EFEDE3;
 
 def site_card():
     body = f"""<div class="pad">
-  <div class="brand"><span class="dot"></span>javidesignlabs</div>
+  <div class="brand"><span class="dot"></span>Javier de la Cruz</div>
   <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
     <div class="eyebrow" style="margin-bottom:26px">Javier de la Cruz</div>
     <h1 style="font-family:Syne;font-weight:800;font-size:84px;line-height:.94;
@@ -75,7 +75,7 @@ def case_card(p):
     meta = " &middot; ".join(x for x in [p.get("tag"), p.get("company")] if x)
     outcome = _html.escape(p.get("outcome", ""))
     body = f"""<div class="pad">
-  <div class="brand"><span class="dot"></span>javidesignlabs</div>
+  <div class="brand"><span class="dot"></span>Javier de la Cruz</div>
   <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
     <div class="eyebrow" style="margin-bottom:26px">{meta}</div>
     <h1 style="font-family:Syne;font-weight:800;font-size:{size}px;line-height:1.02;

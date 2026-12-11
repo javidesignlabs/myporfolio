@@ -734,7 +734,7 @@ def build_redirects():
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Moved — javidesignlabs</title>
+<title>Moved — Javier de la Cruz</title>
 <meta name="robots" content="noindex">
 <link rel="canonical" href="{PROFILE["base_url"].rstrip("/")}/projects.html">
 <meta http-equiv="refresh" content="0; url=../projects.html">

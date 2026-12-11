@@ -1154,3 +1154,7 @@ body:has(.consent:not([hidden])) .fab-call{ opacity:0; pointer-events:none; }
 .revisit-note{ color:var(--cream-dim); font-size:.85rem; line-height:1.55; max-width:68ch; padding:12px 16px; border:1px dashed var(--line-hard); border-radius:12px; }
 @media (min-width:1100px){ .revisit .shot-grid.app{ grid-template-columns:repeat(5, minmax(0,1fr)); } }
 .revisit-btn{align-self:flex-start}
+
+.brand{white-space:nowrap}
+@media (max-width:380px){.brand{font-size:.8rem;letter-spacing:0}}
+@media (max-width:340px){.brand{font-size:.7rem}}
