@@ -4,6 +4,17 @@
 from data import NAV, PROFILE
 
 
+# The address is never written out in the HTML: robots that scrape pages for
+# "@" and "mailto:" find nothing. main.js joins the two halves on load.
+def mail_attrs():
+    u, d = PROFILE["mail_user"], PROFILE["mail_domain"]
+    return f'data-u="{u}" data-d="{d}"'
+
+def mail_text():
+    u, d = PROFILE["mail_user"], PROFILE["mail_domain"]
+    return f'<span class="js-mail" {mail_attrs()}>{u} at {d}</span>'
+
+
 def asset_v(rel):
     """Short content hash for cache-busting. GitHub Pages caches CSS/JS for
     10 minutes; without this, a visitor right after a deploy gets new HTML with
@@ -43,7 +54,7 @@ def header(root="", active=""):
       <a href="{root}index.html"><span>Home</span><span class="mono">00</span></a>
 {mobile_links}
       <a href="{PROFILE['cal']}" target="_blank" rel="noopener"><span>Book a call</span><span class="mono">↗</span></a>
-      <a href="mailto:{PROFILE['mailto']}"><span>Say hello</span><span class="mono">→</span></a>
+      <a href="{root}about.html" class="js-mail" {mail_attrs()}><span>Say hello</span><span class="mono">→</span></a>
   </nav>
   <a class="fab-call" data-glass data-glass-bezel="14" data-glass-scale="26" href="{PROFILE['cal']}" target="_blank" rel="noopener">Book a call {ARROW}</a>'''
 
@@ -53,8 +64,8 @@ def footer(root="", bg_word="JAVI"):
     <span class="big-bg-word" aria-hidden="true">{bg_word}</span>
     <div class="container footer-cta fit-bound">
       <span class="mono">Available for new projects — Las Palmas ↔ Madrid</span>
-      <h2 class="t-hero"><a href="mailto:{PROFILE['mailto']}"><span class="fit" data-max="200">Let's work</span><br><span class="fit outline" data-max="200">together</span></a></h2>
-      <a class="footer-email" href="mailto:{PROFILE['mailto']}">{PROFILE['email_display']}</a>
+      <h2 class="t-hero"><a href="{root}about.html" class="js-mail" {mail_attrs()}><span class="fit" data-max="200">Let's work</span><br><span class="fit outline" data-max="200">together</span></a></h2>
+      <a class="footer-email js-mail" href="{root}about.html" {mail_attrs()} data-show>{PROFILE["mail_user"]} at {PROFILE["mail_domain"]}</a>
     </div>
     <div class="container footer-meta">
       <div class="footer-person">

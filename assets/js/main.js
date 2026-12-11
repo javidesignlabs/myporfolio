@@ -293,3 +293,19 @@
     window.addEventListener('resize', () => { clamp(); place(); });
   });
 })();
+
+/* ---------- email: assembled here so the address never sits in the HTML ---------- */
+(() => {
+  document.querySelectorAll(".js-mail").forEach(el => {
+    const a = el.dataset.u + "@" + el.dataset.d;
+    if (el.tagName === "A") {
+      el.href = "mailto:" + a;
+      if ("show" in el.dataset) el.textContent = a;
+      if ("showInner" in el.dataset) el.querySelector("span").textContent = a;
+    } else {
+      const link = document.createElement("a");
+      link.href = "mailto:" + a; link.textContent = a;
+      el.replaceWith(link);
+    }
+  });
+})();

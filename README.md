@@ -203,7 +203,7 @@ rehecho con filtros SVG en `assets/js/glass.js` (sin dependencias, sin copiar su
   con `base_url`. Si lo borras, el dominio deja de funcionar.
 - Con el dominio puesto, `javidesignlabs.github.io/myporfolio/` redirige solo al dominio.
 - `javidesignlabs` sigue siendo la marca (logotipo, tarjetas de compartir).
-- **El correo de contacto es `hello@javierdelacruz.com`**, una dirección de reenvío a tu correo
+- **El correo de contacto es la dirección `hello` del dominio**, una dirección de reenvío a tu correo
   personal configurada en el registrador. No existe como buzón: si cambias de registrador,
   vuelve a montar el reenvío. El antiguo `hello@javidesignlabs.com` ya no se usa.
 
@@ -257,3 +257,8 @@ v20 was built from a copy that predated three commits of 12/11/2026. Restored he
 - Reduced-motion fix for fit-text headlines and the footer gutter fix (940ddac).
 - Email sizing on narrow phones for the footer and About buttons (ce8e14f).
 - Avatar width/height and root-relative paths.
+
+## v30 — Contact address hidden from scrapers
+
+- The address is stored in two halves (`mail_user`, `mail_domain`) and never written whole in the repo or the built HTML. Elements carry `.js-mail` with `data-u`/`data-d`; main.js builds the `mailto:` links and visible text on load. Without JS, links fall back to the About page and the text reads "hello at javierdelacruz.com".
+- Email removed from the Person JSON-LD.

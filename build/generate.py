@@ -3,7 +3,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 
 from data import AI_WORK, PROJECTS, CAREER, FEEDBACK, FEEDBACK_AUTHORS, PROCESS_STEPS, PROFILE, CLIENTS, PROOF, CAPABILITIES, HOME_FEATURED
-from templates import page_shell, ARROW, PLUS
+from templates import mail_attrs, mail_text, page_shell, ARROW, PLUS
 
 OUT = os.path.join(os.path.dirname(__file__), "..")
 
@@ -351,7 +351,7 @@ def build_about():
         <div class="about-ctas" data-reveal>
           <a href="{PROFILE['cal']}" target="_blank" rel="noopener" class="btn"><span>Book a call</span>{ARROW}</a>
           <a href="{PROFILE['resume']}" target="_blank" rel="noopener" class="btn btn--ghost"><span>Download resume</span>{ARROW}</a>
-          <a href="mailto:{PROFILE['mailto']}" class="btn btn--ghost"><span>{PROFILE['email_display']}</span>{ARROW}</a>
+          <a href="#" class="btn btn--ghost js-mail" {mail_attrs()} data-show-inner><span>{PROFILE["mail_user"]} at {PROFILE["mail_domain"]}</span>{ARROW}</a>
         </div>
       </div>
     </div>
@@ -613,7 +613,6 @@ def person_jsonld():
         "jobTitle": "Senior Product Designer",
         "url": base + "/",
         "image": base + "/" + PROFILE["avatar_about"],
-        "email": "mailto:" + PROFILE["mailto"],
         "sameAs": [PROFILE["linkedin"], PROFILE["x"]],
         "worksFor": {"@type": "Organization", "name": "BASF Digital Solutions"},
         "address": [
@@ -665,7 +664,7 @@ def build_privacy():
     <div class="container proj-body">
       <aside class="proj-rail">
         <div class="rail-field"><span class="mono">Site owner</span><span>Javier de la Cruz</span></div>
-        <div class="rail-field"><span class="mono">Contact</span><span>{PROFILE['email_display']}</span></div>
+        <div class="rail-field"><span class="mono">Contact</span>{mail_text()}</div>
         <div class="rail-field"><span class="mono">Location</span><span>Las Palmas / Madrid, Spain</span></div>
       </aside>
       <div class="proj-content">
@@ -694,7 +693,7 @@ def build_privacy():
         </div>
         <div class="pblock">
           <span class="mono">Contact</span>
-          <p>If you email me or book a call, I will use your contact details only to reply to you. Questions about this policy: {PROFILE['email_display']}.</p>
+          <p>If you email me or book a call, I will use your contact details only to reply to you. Questions about this policy: {mail_text()}.</p>
         </div>
       </div>
     </div>

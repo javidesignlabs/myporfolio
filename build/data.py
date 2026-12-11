@@ -22,8 +22,10 @@ PROFILE = {
     "resume": "https://www.dropbox.com/scl/fi/cnsw0qy0hy00ilttjgrl9/Resume_2025.pdf?rlkey=vtqt9nx7dcgjkg0xly9ipgd5j&st=5209p04e&dl=0",
     # A forwarding address on the site's own domain (it forwards to Javi's personal
     # inbox). Never publish the personal address itself here.
-    "mailto": "hello@javierdelacruz.com",
-    "email_display": "hello@javierdelacruz.com",
+    # Contact address, kept in two halves so it never appears whole in the repo
+    # or the built HTML (main.js joins them in the browser). Forwarded by Namecheap.
+    "mail_user": "hello",
+    "mail_domain": "javierdelacruz.com",
 }
 
 NAV = [
