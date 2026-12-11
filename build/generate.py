@@ -180,7 +180,8 @@ def build_home():
         <span class="hero-line"><span class="fit" data-max="230"><span class="accent">performs</span></span></span>
       </h1>
       <div class="hero-sub">
-        <p data-reveal>I'm Javi — Senior Product Designer specialized in design systems. I design with AI and build with it, from Figma to production code, connecting Product, Design and Engineering. 10+ years across SaaS, e-commerce and TV apps.</p>
+        <div class="hero-intro" data-reveal><p class="hero-hi">Hi, I'm Javi.</p>
+        <p>I turn messy products into clear systems — and then I build them, from Figma to production code, with AI as my pair. A Senior Product Designer who sits closer to engineering than most, with 10+ years across SaaS, e-commerce and TV apps.</p></div>
         <a href="projects.html" class="btn" data-reveal><span>Explore the work</span>{ARROW}</a>
       </div>
     </div>
@@ -240,6 +241,22 @@ def build_home():
       </div>
       <div>
 {steps}
+      </div>
+    </div>
+  </section>
+
+  <section class="team-way">
+    <div class="container">
+      <div class="sect-head">
+        <div>
+          <span class="mono">Working together</span>
+          <h2 class="t-sect">Good vibes, <span class="outline">clear talk</span></h2>
+        </div>
+      </div>
+      <div class="way-grid">
+        <div class="way-cell" data-reveal><span class="mono">01</span><h3>Talk a lot</h3><p>I'd rather over-communicate than surprise anyone. I share work early, say what I'm unsure about, and write decisions down so nobody has to guess.</p></div>
+        <div class="way-cell" data-reveal><span class="mono">02</span><h3>Understand first</h3><p>Before I design, I want to understand what engineering, product and the people using it are up against. That's usually where the real problem is.</p></div>
+        <div class="way-cell" data-reveal><span class="mono">03</span><h3>Good vibes, always helping</h3><p>A team that enjoys working together does better work. If someone's stuck, I help — whatever the role, whatever the task.</p></div>
       </div>
     </div>
   </section>

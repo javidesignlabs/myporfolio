@@ -237,3 +237,8 @@ rehecho con filtros SVG en `assets/js/glass.js` (sin dependencias, sin copiar su
 - New prototype `prototypes/velomend/` with a real rules engine over a week of seeded fictional jobs: reorder/toggle rules, shadowed-rule detection and fix, builder with live replay preview and auto-placement, CSV import with inline fixes, jobs board with rule traceability, manual pick, and a workshop view. IBM Plex fonts (OFL) bundled locally.
 - Figma source: "Velomend — concept" in Javi's personal team.
 - Order: Velomend is the 4th case (home shows BASF DS, BASF portal, Vetlane, Velomend).
+
+## v26 — Human hero + working-together block
+
+- Hero opens with "Hi, I'm Javi." and a one-line positioning; meta labels kept.
+- New home section "Good vibes, clear talk" (before Team feedback): three points on how Javi works with people, from his own description.
