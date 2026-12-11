@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gluecharm — clickable prototype · Javier de la Cruz</title>
+<meta name="description" content="A clickable rebuild of Gluecharm, a 2022–23 side project: three questions become a user story, Copilot suggestions and comments refine it, and a use case flow can be edited and validated.">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; base-uri 'self'; form-action 'none'; object-src 'none'">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="gc.css">
+<script src="gc.js" defer></script>
+</head>
+<body>
+<header class="pbar"><a href="../../projects/saas-process-modeling.html">← Case study</a><span class="grow"></span><span class="mono">Rebuilt from the 2022–23 designs · the AI is scripted, nothing leaves your browser</span></header>
+
+<div class="app">
+  <header class="top">
+    <a class="logo" href="#" data-view="start" aria-label="Gluecharm home">
+      <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#3730a3"/><circle cx="20" cy="20" r="11" fill="#fff"/><circle cx="20" cy="20" r="7.5" fill="#22c3e6"/><circle cx="20" cy="20" r="3" fill="#0b0b2a"/></svg>
+      <span><b>Glue</b>charm</span>
+    </a>
+    <button class="ghost dd" type="button" data-soon>Project <i class="chev"></i></button>
+    <span class="grow"></span>
+    <button class="ghost sel" type="button" data-soon>EN <i class="chev"></i></button>
+    <button class="ghost user" type="button" data-soon><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><circle cx="10" cy="8" r="3.2" fill="#fff"/><path d="M4.5 15.5c1.4-2.2 3.3-3.2 5.5-3.2s4.1 1 5.5 3.2" fill="#fff"/></svg> John Doe <i class="chev"></i></button>
+  </header>
+
+  <div class="body">
+    <nav class="side" id="side" aria-label="Product">
+      <button class="collapse" id="collapse" type="button" aria-label="Collapse menu" aria-expanded="true">‹</button>
+      <div class="grp"><span class="gh">Application</span>
+        <a href="#" data-soon>Current app name</a></div>
+      <div class="grp"><span class="gh">Story Maker</span>
+        <a href="#" data-view="story" class="nav-story">Story Backlog</a>
+        <a href="#" data-view="start" class="sub nav-start">Create New Story</a>
+        <a href="#" data-soon>Suggest Stories</a>
+        <a href="#" data-soon>Templates</a></div>
+      <div class="grp"><span class="gh">App Maker</span>
+        <a href="#" data-view="usecase" class="nav-usecase">Use Cases</a>
+        <a href="#" data-soon class="sub">Create Use Case</a>
+        <a href="#" data-soon>Actors</a>
+        <a href="#" data-soon>Services</a>
+        <a href="#" data-soon>Events</a>
+        <a href="#" data-soon>Data Types</a></div>
+      <div class="grp"><span class="gh">Code Maker</span>
+        <a href="#" data-soon>Assets</a><a href="#" data-soon>Generate</a><a href="#" data-soon>Repo Settings</a></div>
+      <div class="grp"><span class="gh">Platform Maker</span>
+        <a href="#" data-soon>Environments</a><a href="#" data-soon>Deploy</a></div>
+      <div class="grp"><span class="gh">Integrations</span>
+        <a href="#" data-soon>JIRA Settings</a></div>
+    </nav>
+
+    <!-- ============ START: three questions ============ -->
+    <main class="main" id="v-start">
+      <nav class="crumbs"><span>Demo org</span>/<span>App Example</span>/<b>New story</b></nav>
+      <h1>Create a new story</h1>
+      <p class="lead">Three questions. Answer them in your own words — Gluecharm drafts the story, the acceptance criteria and the customer flow, and you edit from there.</p>
+      <div class="card q">
+        <label for="q1"><span class="qn">1</span> What problem are you solving?</label>
+        <textarea id="q1" rows="2" placeholder="e.g. Customers abandon checkout when they have to type their card every time"></textarea>
+        <label for="q2"><span class="qn">2</span> How would you solve it?</label>
+        <textarea id="q2" rows="2" placeholder="e.g. Let them pay with a card, and save it for next time"></textarea>
+        <label for="q3"><span class="qn">3</span> Who is it for?</label>
+        <textarea id="q3" rows="1" placeholder="e.g. Returning customers on web and mobile"></textarea>
+        <div class="row">
+          <button class="link" type="button" id="example">Use the example answers</button>
+          <span class="grow"></span>
+          <button class="btn" type="button" id="generate" disabled>Generate story</button>
+        </div>
+        <p class="hint" id="qhint">Answer all three to continue.</p>
+      </div>
+      <ol class="steps" id="steps" hidden>
+        <li>Reading your answers</li><li>Drafting the user story</li><li>Writing acceptance criteria</li><li>Mapping the customer flow</li>
+      </ol>
+    </main>
+
+    <!-- ============ STORY ============ -->
+    <main class="main" id="v-story" hidden>
+      <div class="row top-row">
+        <nav class="crumbs"><span>Demo org</span>/<span>App Example</span>/<span>Story</span>/<b>US23</b></nav>
+        <span class="grow"></span>
+        <div class="menu">
+          <button class="btn" type="button" id="actions" aria-haspopup="true" aria-expanded="false">Actions <i class="chev light"></i></button>
+          <div class="menu-list" id="actions-list" hidden role="menu">
+            <button type="button" role="menuitem" data-act="md">Download as Markdown</button>
+            <button type="button" role="menuitem" data-act="copy">Copy to clipboard</button>
+            <button type="button" role="menuitem" data-act="uc">Turn into a use case</button>
+          </div>
+        </div>
+      </div>
+      <div id="story"></div>
+    </main>
+
+    <aside class="rail" id="rail" hidden aria-label="Copilot and comments">
+      <button class="post" type="button" id="post">Post a comment <span aria-hidden="true">→</span></button>
+      <div class="composer" id="composer" hidden>
+        <textarea id="ctext" rows="3" placeholder="Write a comment for the team"></textarea>
+        <div class="row"><span class="grow"></span><button class="btn ghost-btn sm" type="button" id="ccancel">Cancel</button><button class="btn sm" type="button" id="csend">Post</button></div>
+      </div>
+      <div id="cards"></div>
+    </aside>
+
+    <!-- ============ USE CASE ============ -->
+    <main class="main wide" id="v-usecase" hidden>
+      <nav class="crumbs"><span>My home</span>/<span>E-Commerce App</span>/<span>My Use Cases</span>/<b>UC0023</b></nav>
+      <div class="card">
+        <h2>Edit use case</h2>
+        <span class="muted">UC0023</span>
+        <label for="ucname">Use Case Name</label>
+        <input id="ucname" value="Initiate checkout">
+        <label for="ucdesc">Description</label>
+        <textarea id="ucdesc" rows="2">E-commerce App: Human Flow part — initiate checkout.</textarea>
+      </div>
+      <div class="card flowcard">
+        <div class="row"><div><span class="muted sm">PART 1</span><div class="part">Initiate checkout · Human Flow</div></div><span class="grow"></span>
+          <button class="ico" type="button" id="zout" aria-label="Zoom out">−</button><button class="ico" type="button" id="zin" aria-label="Zoom in">+</button>
+          <button class="btn sm" type="button" id="validate">Validate flow</button></div>
+        <div class="vres" id="vres" hidden></div>
+        <div class="canvas-wrap" id="cwrap"><div class="canvas" id="canvas"><svg class="wires" id="wires" width="1180" height="520" aria-hidden="true"></svg></div></div>
+        <div class="legend"><b>Legend</b>
+          <span><i class="dot human"></i>Human interaction</span><span><i class="dot req"></i>Request message</span><span><i class="dot res"></i>Response message</span><span><i class="dot appm"></i>Application message</span><span><i class="dot ack"></i>Acknowledgement</span></div>
+      </div>
+      <div class="row"><span class="grow"></span><button class="btn ghost-btn" type="button" data-view="story">Back to the story</button></div>
+    </main>
+
+    <div class="scrim" id="scrim" hidden></div>
+    <aside class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dtitle">
+      <div class="row"><span class="dico" id="dico"></span><div><h3 id="dtitle">Node</h3><span class="muted" id="dcode"></span></div><span class="grow"></span><button class="ico" type="button" id="dclose" aria-label="Close">×</button></div>
+      <label for="dname">Title</label><input id="dname">
+      <label for="ddesc">Description</label><textarea id="ddesc" rows="6"></textarea>
+      <div class="row"><span class="grow"></span><button class="btn ghost-btn" type="button" id="dcancel">Cancel</button><button class="btn" type="button" id="dsave">Save</button></div>
+      <div class="tips"><b>Tips</b><p id="dtip"></p></div>
+    </aside>
+  </div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+</body>
+</html>

@@ -283,3 +283,8 @@ Three clickable demos for the "Revisited in 2026" blocks, linked from each case 
 - `prototypes/dorna/roku/` — 10-foot TV UI driven by arrow keys / on-screen remote: code sign-in, home rows, live player with camera picker.
 
 All data is illustrative; no Dorna logos or race photography. Fonts (Barlow, Barlow Condensed, JetBrains Mono, OFL) are self-hosted under `prototypes/dorna/fonts/`.
+
+## v35 — Gluecharm with the real screens
+
+- Case `saas-process-modeling` now shows four original screens from the 2022–23 Figma file (Story Maker, Applications, Use case builder, Review mode) and a new cover cropped from Review mode.
+- `prototypes/gluecharm/` — clickable rebuild: three questions → generated story, Copilot suggestions that write into the acceptance criteria, per-section regenerate, comments, Markdown download, and a use case flow that can be edited and validated. Scripted AI, no network. Inter and Work Sans self-hosted (OFL).

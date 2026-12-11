@@ -643,6 +643,15 @@ PROJECTS = [
         "company": "Gluecharm",
         "website": 'https://www.gluecharm.com',
         "illustration": "gluecharm",
+        "gallery_wide": True,
+        "gallery": [
+            ("story-maker", "Story Maker — the story the AI drafted from three answers, section by section, with Copilot suggestions on the right waiting to be applied or ignored."),
+            ("apps", "Applications — every app in the organisation with its cloud, repository, environments and access in one table."),
+            ("usecase-flow", "Use case builder — a checkout flow drawn as messages between the person, the front-end and the services, colour-coded by message type."),
+            ("story-review", "Review mode — the navigation collapses so the story gets the width, and comments from the team sit next to Copilot in one column."),
+        ],
+        "prototype": "prototypes/gluecharm/index.html",
+        "prototype_note": "A clickable rebuild of these screens. Answer the three questions, generate the story, apply a Copilot suggestion and regenerate a section; then turn it into a use case and validate the flow — it will find a message with no description. The AI is scripted and nothing leaves your browser. The 2022–23 designs are mine; this browser rebuild was made in 2026 with AI from the Figma file.",
         "intro": [
             "I led the design of Gluecharm, an AI-driven Technical Analyst tool that converts product or feature concepts into detailed technical specifications.",
             "This initiative aimed to enhance collaboration between product owners and development teams, streamlining the review process and accelerating development cycles.",
